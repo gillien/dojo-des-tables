@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#F7F1E3">
+  <title>Dojo des Tables</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+
+  <main id="home" class="screen">
+    <header class="home-header">
+      <div>
+        <span class="eyebrow">Bienvenue au</span>
+        <h1>Dojo des Tables</h1>
+      </div>
+    </header>
+
+    <section class="card featured">
+      <div class="featured-title">
+        <span id="featured-belt"></span>
+        <div>
+          <span id="featured-label" class="small-label"></span>
+          <span id="featured-name" class="featured-name"></span>
+        </div>
+      </div>
+      <p id="featured-skill" class="featured-skill"></p>
+      <div class="stats">
+        <div class="stat">
+          <span class="small-label">Objectif</span>
+          <span id="featured-target" class="stat-value"></span>
+        </div>
+        <div class="stat">
+          <span class="small-label">Ton record</span>
+          <span id="featured-record" class="stat-value"></span>
+        </div>
+      </div>
+      <button id="play-button" class="primary big" type="button">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/></svg>
+        Jouer
+      </button>
+    </section>
+
+    <h2>Mes ceintures</h2>
+    <ul id="belt-list" class="belt-list"></ul>
+  </main>
+
+  <main id="play" class="screen" hidden>
+    <header class="play-header">
+      <button id="quit-button" class="icon-button" type="button" aria-label="Quitter la partie">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <span id="play-belt" class="chip"></span>
+    </header>
+
+    <div class="timer">
+      <div class="timer-row">
+        <span class="small-label">Temps</span>
+        <span id="seconds" class="seconds"></span>
+      </div>
+      <div class="bar" role="progressbar" aria-label="Temps restant" aria-valuemin="0" aria-valuemax="60">
+        <div id="bar-fill" class="bar-fill"></div>
+      </div>
+    </div>
+
+    <div class="score-line">
+      <span id="score" class="score"></span>
+      <span id="score-target" class="score-target"></span>
+    </div>
+
+    <section id="question-card" class="question-card">
+      <div id="question" class="question"></div>
+      <div id="answer" class="answer" aria-live="polite"></div>
+    </section>
+
+    <div id="keypad" class="keypad">
+      <button type="button" data-digit="1">1</button>
+      <button type="button" data-digit="2">2</button>
+      <button type="button" data-digit="3">3</button>
+      <button type="button" data-digit="4">4</button>
+      <button type="button" data-digit="5">5</button>
+      <button type="button" data-digit="6">6</button>
+      <button type="button" data-digit="7">7</button>
+      <button type="button" data-digit="8">8</button>
+      <button type="button" data-digit="9">9</button>
+      <button type="button" data-action="skip" class="soft text-key">Passer</button>
+      <button type="button" data-digit="0">0</button>
+      <button type="button" data-action="erase" class="soft" aria-label="Effacer">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 5H9l-6 7 6 7h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1z"/><path d="M17 9l-6 6M11 9l6 6"/></svg>
+      </button>
+    </div>
+
+    <div id="time-up" class="overlay" hidden>
+      <div class="overlay-card">
+        <span class="overlay-title">Temps écoulé&nbsp;!</span>
+        <span id="time-up-score" class="overlay-score"></span>
+        <button id="see-result-button" class="primary" type="button">Voir le résultat</button>
+      </div>
+    </div>
+  </main>
+
+  <main id="result" class="screen" hidden>
+    <section class="card result-card">
+      <span id="result-belt"></span>
+      <h1 id="result-title" class="result-title"></h1>
+      <p id="result-message" class="result-message"></p>
+      <div id="result-chips" class="chips"></div>
+    </section>
+
+    <div class="score-line">
+      <span id="result-score" class="score big-score"></span>
+      <span id="result-target" class="score-target"></span>
+    </div>
+
+    <section class="review">
+      <h2>À revoir</h2>
+      <ul id="missed-list" class="missed-list"></ul>
+    </section>
+
+    <div class="result-actions">
+      <button id="home-button" class="secondary" type="button">Accueil</button>
+      <button id="replay-button" class="primary" type="button">Rejouer</button>
+    </div>
+  </main>
+
+</body>
+</html>
