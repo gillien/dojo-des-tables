@@ -1,4 +1,4 @@
-# Ceintures de calcul — Plan
+# Dojo des Tables — Plan
 
 Appli Android de calcul mental pour un élève de CM1. Principe : 60 secondes pour donner
 un nombre minimum de bonnes réponses. Réussir = gagner la ceinture suivante, comme au judo.
