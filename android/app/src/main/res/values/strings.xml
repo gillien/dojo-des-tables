@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Dojo des Tables</string>
+    <string name="title_activity_main">Dojo des Tables</string>
+    <string name="package_name">fr.dojodestables.app</string>
+    <string name="custom_url_scheme">fr.dojodestables.app</string>
+</resources>

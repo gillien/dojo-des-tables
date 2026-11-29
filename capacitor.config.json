@@ -1,0 +1,8 @@
+{
+  "appId": "fr.dojodestables.app",
+  "appName": "Dojo des Tables",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#F7F1E3"
+  }
+}

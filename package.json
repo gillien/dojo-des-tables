@@ -4,6 +4,15 @@
   "type": "module",
   "scripts": {
     "test": "node --test",
-    "start": "python3 -m http.server 8000 -d www"
+    "start": "python3 -m http.server 8000 -d www",
+    "apk": "sh scripts/build-apk.sh"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.6.3",
+    "@capacitor/core": "^8.6.3",
+    "@capacitor/haptics": "^8.0.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.6.3"
   }
 }
