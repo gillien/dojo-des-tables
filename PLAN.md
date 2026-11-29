@@ -45,7 +45,7 @@ un nombre minimum de bonnes réponses. Réussir = gagner la ceinture suivante, c
 
 ### Installation sur le téléphone (sans Play Store)
 
-1. Prérequis sur le Mac : Android Studio (SDK + JDK inclus), Node. ✅ validé, Android Studio sera installé.
+1. Prérequis sur le Mac : Android Studio (SDK + JDK inclus), Node 20 ou plus (18.12 installé aujourd'hui). ✅ validé, Android Studio sera installé.
 2. `npx cap add android` puis `npx cap build android` → fichier `app-debug.apk`.
 3. Transfert de l'APK sur le téléphone (câble USB, Drive, mail…).
 4. Sur le téléphone : autoriser « Installer des applis inconnues », puis ouvrir l'APK.
