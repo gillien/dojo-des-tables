@@ -10,19 +10,12 @@ un nombre minimum de bonnes réponses. Réussir = gagner la ceinture suivante, c
 - Les ceintures gagnées restent rejouables (entraînement, battre son record).
 - Pas de pénalité pour une erreur : on perd seulement du temps.
 
-## 2. Ceintures (adaptées CM1)
+## 2. Ceintures
 
-| # | Ceinture | Compétence | Objectif en 60 s |
-|---|----------|------------|------------------|
-| 1 | Blanche  | Additions jusqu'à 10 + 10 | 15 |
-| 2 | Jaune    | Soustractions jusqu'à 20 | 15 |
-| 3 | Orange   | Tables de 2, 3, 4, 5 | 15 |
-| 4 | Verte    | Tables de 6, 7, 8, 9 | 12 |
-| 5 | Bleue    | + et − à 2 chiffres (47 + 28, 83 − 46) | 10 |
-| 6 | Marron   | Divisions des tables (56 ÷ 7) | 12 |
-| 7 | Noire    | Mélange expert : ×10/×100, doubles, moitiés, compléments à 100, 23 × 4 | 10 |
-
-Objectifs à ajuster après les premiers essais.
+- **Uniquement des multiplications.** Pas d'addition, de soustraction ni de division.
+- Règles de chaque ceinture (tables concernées, objectif en 60 s, nombre de ceintures) : **à fournir**.
+- Format attendu par ceinture : nom/couleur, tables ou nombres multipliés, nombre de bonnes réponses à atteindre.
+- Le code lira ces règles dans une seule liste (`BELTS` dans `game.js`) : changer une règle = modifier une ligne.
 
 ## 3. Écrans
 
@@ -50,7 +43,7 @@ Objectifs à ajuster après les premiers essais.
 
 ## 5. Étapes d'implémentation
 
-1. Logique : générateurs de questions, règles de déblocage + tests. ✅ fait
+1. Logique : générateur de multiplications par ceinture, règles de déblocage + tests. ⏳ en attente des règles des ceintures (le brouillon actuel de `game.js` sera remplacé)
 2. Interface : écrans Accueil / Partie / Résultat, pavé numérique, minuteur.
 3. Sauvegarde de la progression + test manuel dans Chrome (mode mobile).
 4. Emballage Capacitor + génération de l'APK + icône.
@@ -58,4 +51,4 @@ Objectifs à ajuster après les premiers essais.
 
 ## Hors périmètre (v1)
 
-Plusieurs profils, statistiques détaillées, sons, mode chronométré libre, publication sur le Play Store.
+Autres opérations que la multiplication, plusieurs profils, statistiques détaillées, sons, mode chronométré libre, publication sur le Play Store.
