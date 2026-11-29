@@ -13,8 +13,18 @@ un nombre minimum de bonnes réponses. Réussir = gagner la ceinture suivante, c
 ## 2. Ceintures
 
 - **Uniquement des multiplications.** Pas d'addition, de soustraction ni de division.
-- Règles de chaque ceinture (tables concernées, objectif en 60 s, nombre de ceintures) : **à fournir**.
-- Format attendu par ceinture : nom/couleur, tables ou nombres multipliés, nombre de bonnes réponses à atteindre.
+- Une table de N = N × 1 à N × 10, dans les deux sens (2 × 7 ou 7 × 2).
+
+| # | Ceinture | Calculs | Exemple | Objectif en 60 s | Statut |
+|---|----------|---------|---------|------------------|--------|
+| 1 | Blanche | Tables de 2 et 10 | 2 × 7 | 8 | ✅ validé |
+| 2 | Jaune   | Tables de 2, 3, 4, 5 et 10 | 4 × 6 | 8 | ✅ validé |
+| 3 | Orange  | Toutes les tables (2 à 10) | 7 × 8 | 10 | ✅ validé |
+| 4 | Verte   | Toutes les tables, plus vite | 9 × 6 | 15 | 💡 proposition |
+| 5 | Bleue   | Multiplications à trou | 7 × ? = 56 | 10 | 💡 proposition |
+| 6 | Marron  | ×10, ×100 et dizaines | 34 × 10, 6 × 100, 40 × 7 | 10 | 💡 proposition |
+| 7 | Noire   | 2 chiffres × 1 chiffre | 23 × 4, 15 × 6 | 6 | 💡 proposition |
+
 - Le code lira ces règles dans une seule liste (`BELTS` dans `game.js`) : changer une règle = modifier une ligne.
 
 ## 3. Écrans
