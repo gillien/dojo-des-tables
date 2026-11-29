@@ -20,12 +20,12 @@ un nombre minimum de bonnes réponses. Réussir = gagner la ceinture suivante, c
 | 1 | Blanche | Tables de 2 et 10 | 2 × 7 | 8 | ✅ validé |
 | 2 | Jaune   | Tables de 2, 3, 4, 5 et 10 | 4 × 6 | 8 | ✅ validé |
 | 3 | Orange  | Toutes les tables (2 à 10) | 7 × 8 | 10 | ✅ validé |
-| 4 | Verte   | Toutes les tables, plus vite | 9 × 6 | 15 | 💡 proposition |
-| 5 | Bleue   | Multiplications à trou | 7 × ? = 56 | 10 | 💡 proposition |
-| 6 | Marron  | ×10, ×100 et dizaines | 34 × 10, 6 × 100, 40 × 7 | 10 | 💡 proposition |
-| 7 | Noire   | 2 chiffres × 1 chiffre | 23 × 4, 15 × 6 | 6 | 💡 proposition |
+| 4 | Verte   | Toutes les tables, plus vite | 9 × 6 | 15 | ✅ validé |
+| 5 | Bleue   | Multiplications à trou | 7 × ? = 56 | 10 | ✅ validé |
+| 6 | Marron  | ×10, ×100 et dizaines | 34 × 10, 6 × 100, 40 × 7 | 10 | ✅ validé |
+| 7 | Noire   | 2 chiffres × 1 chiffre (12 à 29 × 2 à 9) | 23 × 4, 15 × 6 | 6 | ✅ validé |
 
-- Le code lira ces règles dans une seule liste (`BELTS` dans `game.js`) : changer une règle = modifier une ligne.
+- Le code lira ces règles dans une seule liste (`BELTS` dans `www/game.js`) : changer une règle = modifier une ligne.
 
 ## 3. Écrans
 
@@ -38,25 +38,25 @@ un nombre minimum de bonnes réponses. Réussir = gagner la ceinture suivante, c
 
 ## 4. Technique
 
-- Application web (HTML/CSS/JS, sans framework) emballée en **APK Android avec Capacitor**.
+- Application web (HTML/CSS/JS, sans framework) emballée en **APK Android avec Capacitor**. Vibration via le plugin `@capacitor/haptics`.
 - Fonctionne 100 % hors-ligne, sans serveur ni hébergement.
 - Progression (records par ceinture) sauvegardée sur le téléphone (localStorage).
 - La logique du jeu (`game.js`) est séparée de l'interface et testée avec `node --test`.
 
 ### Installation sur le téléphone (sans Play Store)
 
-1. Prérequis sur le Mac : Android Studio (SDK + JDK inclus), Node 20 ou plus (18.12 installé aujourd'hui). ✅ validé, Android Studio sera installé.
-2. `npx cap add android` puis `npx cap build android` → fichier `app-debug.apk`.
+1. Prérequis sur le Mac : Android Studio (SDK), JDK 21 (`brew install openjdk@21` ; le JDK 25 d’Android Studio est trop récent pour Gradle 8.14), Node 20 ou plus. ✅ installés, détails dans README.md.
+2. `npm run apk` → fichier `dist/dojo-des-tables.apk`.
 3. Transfert de l'APK sur le téléphone (câble USB, Drive, mail…).
 4. Sur le téléphone : autoriser « Installer des applis inconnues », puis ouvrir l'APK.
 5. Mise à jour : rebuild, puis réinstallation de l'APK. La progression est conservée.
 
 ## 5. Étapes d'implémentation
 
-1. Logique : générateur de multiplications par ceinture, règles de déblocage + tests. ⏳ en attente des règles des ceintures (le brouillon actuel de `game.js` sera remplacé)
-2. Interface : écrans Accueil / Partie / Résultat, pavé numérique, minuteur.
-3. Sauvegarde de la progression + test manuel dans Chrome (mode mobile).
-4. Emballage Capacitor + génération de l'APK + icône.
+1. Logique : générateur de multiplications par ceinture, règles de déblocage + tests. ✅
+2. Interface : écrans Accueil / Partie / Résultat, pavé numérique, minuteur. ✅
+3. Sauvegarde de la progression + test manuel dans Chrome (mode mobile). ✅
+4. Emballage Capacitor + génération de l'APK + icône. ✅
 5. Installation sur le téléphone, puis ajustement des objectifs après une semaine de jeu.
 
 ## Hors périmètre (v1)
