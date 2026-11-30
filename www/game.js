@@ -2,6 +2,7 @@ export const ROUND_SECONDS = 60;
 
 const randInt = (rng, min, max) => min + Math.floor(rng() * (max - min + 1));
 const pick = (rng, list) => list[Math.floor(rng() * list.length)];
+const range = (min, max) => Array.from({ length: max - min + 1 }, (_, i) => min + i);
 
 const multiplication = (a, b) => ({ text: `${a} × ${b}`, answer: a * b });
 
@@ -11,58 +12,49 @@ function tableQuestion(rng, tables) {
   return rng() < 0.5 ? multiplication(table, multiplier) : multiplication(multiplier, table);
 }
 
-function missingFactorQuestion(rng) {
-  const { text, answer } = tableQuestion(rng, ALL_TABLES);
-  const [a, b] = text.split(" × ").map(Number);
-  return rng() < 0.5
-    ? { text: `${a} × ? = ${answer}`, answer: b }
-    : { text: `? × ${b} = ${answer}`, answer: a };
+function exactDivision(rng) {
+  const divisor = randInt(rng, 2, 10);
+  const quotient = randInt(rng, 1, 10);
+  return { text: `${divisor * quotient} ÷ ${divisor}`, answer: quotient };
 }
 
-const tensQuestions = [
-  (rng) => multiplication(randInt(rng, 2, 99), 10),
-  (rng) => multiplication(randInt(rng, 2, 9), 100),
-  (rng) => multiplication(randInt(rng, 2, 9) * 10, randInt(rng, 2, 9)),
-];
+function divisionWithRemainder(rng) {
+  const divisor = randInt(rng, 2, 9);
+  const quotient = randInt(rng, 1, 10);
+  const remainder = randInt(rng, 1, divisor - 1);
+  return { text: `${divisor * quotient + remainder} ÷ ${divisor}`, answer: quotient, remainder };
+}
 
-const ALL_TABLES = [2, 3, 4, 5, 6, 7, 8, 9, 10];
+const tablesBelt = (id, name, color, target, skill, tables) => ({
+  id, name, color, target, skill,
+  generate: (rng) => tableQuestion(rng, tables),
+});
 
 export const BELTS = [
+  tablesBelt("blanche", "Blanche", "#F4F4F4", 8, "Tables de 2 et 10", [2, 10]),
+  tablesBelt("jaune", "Jaune", "#FFD60A", 8, "Tables de 2, 5 et 10", [2, 5, 10]),
+  tablesBelt("orange", "Orange", "#FF8C1A", 8, "Tables de 2, 3, 5 et 10", [2, 3, 5, 10]),
+  tablesBelt("rose", "Rose", "#FF7EB6", 10, "Tables de 2, 3, 4, 5 et 10", [2, 3, 4, 5, 10]),
+  tablesBelt("vert-clair", "Vert clair", "#7ED957", 12, "Tables de 2 à 6 et 10", [...range(2, 6), 10]),
+  tablesBelt("vert-fonce", "Vert foncé", "#1E8A3C", 15, "Tables de 2 à 7 et 10", [...range(2, 7), 10]),
+  tablesBelt("bleu-clair", "Bleu clair", "#5BC0F8", 18, "Tables de 2 à 8 et 10", [...range(2, 8), 10]),
+  tablesBelt("bleu-fonce", "Bleu foncé", "#1F4FB8", 20, "Tables de 2 à 10", range(2, 10)),
   {
-    id: "blanche", name: "Blanche", color: "#F4F4F4", target: 8,
-    skill: "Tables de 2 et 10",
-    generate: (rng) => tableQuestion(rng, [2, 10]),
+    id: "mauve", name: "Mauve", color: "#C9A0DC", target: 10,
+    skill: "Divisions sans reste : 56 ÷ 7",
+    generate: exactDivision,
   },
   {
-    id: "jaune", name: "Jaune", color: "#FFD60A", target: 8,
-    skill: "Tables de 2, 3, 4, 5 et 10",
-    generate: (rng) => tableQuestion(rng, [2, 3, 4, 5, 10]),
-  },
-  {
-    id: "orange", name: "Orange", color: "#FF8C1A", target: 10,
-    skill: "Toutes les tables, de 2 à 10",
-    generate: (rng) => tableQuestion(rng, ALL_TABLES),
-  },
-  {
-    id: "verte", name: "Verte", color: "#2BB24C", target: 15,
-    skill: "Toutes les tables, plus vite",
-    generate: (rng) => tableQuestion(rng, ALL_TABLES),
-  },
-  {
-    id: "bleue", name: "Bleue", color: "#1E6FD9", target: 10,
-    skill: "Multiplications à trou : 7 × ? = 56",
-    generate: missingFactorQuestion,
+    id: "violette", name: "Violette", color: "#7B2FBE", target: 6,
+    skill: "Divisions avec reste : 7 ÷ 3",
+    generate: divisionWithRemainder,
   },
   {
     id: "marron", name: "Marron", color: "#7B4A26", target: 10,
-    skill: "×10, ×100 et dizaines",
-    generate: (rng) => pick(rng, tensQuestions)(rng),
+    skill: "Divisions avec reste, plus vite",
+    generate: divisionWithRemainder,
   },
-  {
-    id: "noire", name: "Noire", color: "#151515", target: 6,
-    skill: "2 chiffres × 1 chiffre",
-    generate: (rng) => multiplication(randInt(rng, 12, 29), randInt(rng, 2, 9)),
-  },
+  tablesBelt("noire", "Noire", "#151515", 20, "Tables de 1 à 12", range(1, 12)),
 ];
 
 export function nextQuestion(belt, previous, rng = Math.random) {
@@ -72,11 +64,17 @@ export function nextQuestion(belt, previous, rng = Math.random) {
   return question;
 }
 
-export function checkAnswer(input, answer) {
-  const expected = String(answer);
+export function checkAnswer(input, question) {
+  const quotient = String(question.answer);
+  const expected = quotient + (question.remainder ?? "");
   if (input === expected) return "correct";
-  return input.length >= expected.length ? "wrong" : "pending";
+  if (input.length >= expected.length) return "wrong";
+  if (input.length >= quotient.length && !input.startsWith(quotient)) return "wrong";
+  return "pending";
 }
+
+export const answerText = ({ answer, remainder }) =>
+  remainder === undefined ? String(answer) : `${answer} reste ${remainder}`;
 
 export const isEarned = (belt, best) => (best[belt.id] ?? 0) >= belt.target;
 

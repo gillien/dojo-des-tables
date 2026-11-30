@@ -12,24 +12,31 @@ un nombre minimum de bonnes réponses. Réussir = gagner la ceinture suivante, c
 
 ## 2. Ceintures
 
-- **Uniquement des multiplications.** Pas d'addition, de soustraction ni de division.
+- Multiplications (tables) puis divisions.
 - Une table de N = N × 1 à N × 10, dans les deux sens (2 × 7 ou 7 × 2).
+- Division avec reste : le reste vaut au moins 1. L'enfant tape le quotient, puis le curseur passe tout seul
+  à la case « reste ».
 
-| # | Ceinture | Calculs | Exemple | Objectif en 60 s | Statut |
-|---|----------|---------|---------|------------------|--------|
-| 1 | Blanche | Tables de 2 et 10 | 2 × 7 | 8 | ✅ validé |
-| 2 | Jaune   | Tables de 2, 3, 4, 5 et 10 | 4 × 6 | 8 | ✅ validé |
-| 3 | Orange  | Toutes les tables (2 à 10) | 7 × 8 | 10 | ✅ validé |
-| 4 | Verte   | Toutes les tables, plus vite | 9 × 6 | 15 | ✅ validé |
-| 5 | Bleue   | Multiplications à trou | 7 × ? = 56 | 10 | ✅ validé |
-| 6 | Marron  | ×10, ×100 et dizaines | 34 × 10, 6 × 100, 40 × 7 | 10 | ✅ validé |
-| 7 | Noire   | 2 chiffres × 1 chiffre (12 à 29 × 2 à 9) | 23 × 4, 15 × 6 | 6 | ✅ validé |
+| # | Ceinture | Calculs | Exemple | Objectif en 60 s |
+|---|----------|---------|---------|------------------|
+| 1 | Blanche | Tables de 2 et 10 | 2 × 7 | 8 |
+| 2 | Jaune | Tables de 2, 5 et 10 | 5 × 6 | 8 |
+| 3 | Orange | Tables de 2, 3, 5 et 10 | 3 × 7 | 8 |
+| 4 | Rose | Tables de 2, 3, 4, 5 et 10 | 4 × 6 | 10 |
+| 5 | Vert clair | Tables de 2 à 6 et 10 | 6 × 7 | 12 |
+| 6 | Vert foncé | Tables de 2 à 7 et 10 | 7 × 8 | 15 |
+| 7 | Bleu clair | Tables de 2 à 8 et 10 | 8 × 6 | 18 |
+| 8 | Bleu foncé | Tables de 2 à 10 | 9 × 7 | 20 |
+| 9 | Mauve | Divisions sans reste (diviseur 2 à 10, quotient 1 à 10) | 56 ÷ 7 = 8 | 10 |
+| 10 | Violette | Divisions avec reste (diviseur 2 à 9, quotient 1 à 10) | 7 ÷ 3 = 2 reste 1 | 6 |
+| 11 | Marron | Mêmes divisions avec reste que la Violette | 58 ÷ 7 = 8 reste 2 | 10 |
+| 12 | Noire | Tables de 1 à 12 | 12 × 7 | 20 |
 
-- Le code lira ces règles dans une seule liste (`BELTS` dans `www/game.js`) : changer une règle = modifier une ligne.
+- Toutes les règles sont dans une seule liste (`BELTS` dans `www/game.js`) : changer une règle = modifier une ligne.
 
 ## 3. Écrans
 
-1. **Accueil (dojo)** : liste des 7 ceintures (gagnée / en cours / verrouillée), record de chacune, gros bouton « Jouer ».
+1. **Accueil (dojo)** : liste des 12 ceintures (gagnée / en cours / verrouillée), record de chacune, gros bouton « Jouer ».
 2. **Partie** : barre de temps de 60 s, calcul en gros, compteur de bonnes réponses, pavé numérique à l'écran (gros boutons, pas le clavier Android).
    - Une bonne réponse est validée automatiquement dès qu'elle est tapée, donc sans bouton OK.
    - Dès que le nombre de chiffres tapés est atteint et que la réponse est fausse : l'écran tremble, le téléphone vibre, la saisie s'efface.
@@ -53,7 +60,7 @@ un nombre minimum de bonnes réponses. Réussir = gagner la ceinture suivante, c
 
 ## 5. Étapes d'implémentation
 
-1. Logique : générateur de multiplications par ceinture, règles de déblocage + tests. ✅
+1. Logique : générateur de calculs par ceinture, règles de déblocage + tests. ✅
 2. Interface : écrans Accueil / Partie / Résultat, pavé numérique, minuteur. ✅
 3. Sauvegarde de la progression + test manuel dans Chrome (mode mobile). ✅
 4. Emballage Capacitor + génération de l'APK + icône. ✅
@@ -61,4 +68,4 @@ un nombre minimum de bonnes réponses. Réussir = gagner la ceinture suivante, c
 
 ## Hors périmètre (v1)
 
-Autres opérations que la multiplication, plusieurs profils, statistiques détaillées, sons, mode chronométré libre, publication sur le Play Store.
+Additions et soustractions, plusieurs profils, statistiques détaillées, sons, mode chronométré libre, publication sur le Play Store.

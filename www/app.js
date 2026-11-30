@@ -3,6 +3,7 @@ import {
   ROUND_SECONDS,
   nextQuestion,
   checkAnswer,
+  answerText,
   isEarned,
   isUnlocked,
   currentBeltIndex,
@@ -146,8 +147,23 @@ function renderQuestion() {
 }
 
 function renderInput() {
-  $("answer").textContent = round.input || "?";
-  $("answer").classList.toggle("empty", round.input === "");
+  const { input, question } = round;
+  const split = question.remainder !== undefined;
+  const quotientLength = String(question.answer).length;
+  const quotient = split ? input.slice(0, quotientLength) : input;
+  const remainder = input.slice(quotientLength);
+
+  $("answer-row").classList.toggle("split", split);
+  $("remainder-label").hidden = !split;
+  $("remainder").hidden = !split;
+  fillBox($("answer"), quotient, quotient.length < quotientLength);
+  fillBox($("remainder"), remainder, quotient.length === quotientLength);
+}
+
+function fillBox(box, value, active) {
+  box.textContent = value || "?";
+  box.classList.toggle("empty", value === "");
+  box.classList.toggle("active", active);
 }
 
 function renderScore() {
@@ -168,7 +184,7 @@ function goToNextQuestion() {
 function press(digit) {
   if (round.over || round.paused) return;
   round.input += digit;
-  const result = checkAnswer(round.input, round.question.answer);
+  const result = checkAnswer(round.input, round.question);
   if (result === "correct") {
     round.score += 1;
     rememberMissed(false);
@@ -249,9 +265,7 @@ $("see-result-button").addEventListener("click", () => renderResult());
 
 // Résultat
 
-function solvedHtml({ text, answer }) {
-  return text.includes("?") ? text.replace("?", `<b>${answer}</b>`) : `${text} = <b>${answer}</b>`;
-}
+const solvedHtml = (question) => `${question.text} = <b>${answerText(question)}</b>`;
 
 function renderResult() {
   const { belt, score, missed } = round;

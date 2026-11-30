@@ -4,6 +4,7 @@ import {
   BELTS,
   nextQuestion,
   checkAnswer,
+  answerText,
   isEarned,
   isUnlocked,
   currentBeltIndex,
@@ -13,7 +14,7 @@ import {
 
 const belt = (id) => BELTS.find((b) => b.id === id);
 
-function sample(id, count = 3000) {
+function sample(id, count = 4000) {
   return Array.from({ length: count }, () => belt(id).generate(Math.random));
 }
 
@@ -23,96 +24,101 @@ function factorsOf(question) {
   return [Number(m[1]), Number(m[2])];
 }
 
-test("there are seven belts from white to black with the agreed targets", () => {
+function divisionOf(question) {
+  const m = question.text.match(/^(\d+) ÷ (\d+)$/);
+  assert.ok(m, `not a division: ${question.text}`);
+  return [Number(m[1]), Number(m[2])];
+}
+
+test("there are twelve belts with the agreed targets, in order", () => {
   assert.deepEqual(
     BELTS.map((b) => [b.id, b.target]),
     [
       ["blanche", 8],
       ["jaune", 8],
-      ["orange", 10],
-      ["verte", 15],
-      ["bleue", 10],
+      ["orange", 8],
+      ["rose", 10],
+      ["vert-clair", 12],
+      ["vert-fonce", 15],
+      ["bleu-clair", 18],
+      ["bleu-fonce", 20],
+      ["mauve", 10],
+      ["violette", 6],
       ["marron", 10],
-      ["noire", 6],
+      ["noire", 20],
     ]
   );
 });
 
-test("white belt only asks the tables of 2 and 10, in both directions", () => {
-  const seen = new Set();
-  for (const q of sample("blanche")) {
-    const [a, b] = factorsOf(q);
-    assert.ok([a, b].some((n) => n === 2 || n === 10), q.text);
-    assert.ok(a >= 1 && a <= 10 && b >= 1 && b <= 10, q.text);
-    assert.equal(a * b, q.answer);
-    seen.add(q.text);
-  }
-  assert.ok(seen.has("2 × 7") && seen.has("7 × 2"));
-  assert.ok(seen.has("10 × 1") && seen.has("1 × 10"));
-});
+const TABLE_BELTS = {
+  blanche: [2, 10],
+  jaune: [2, 5, 10],
+  orange: [2, 3, 5, 10],
+  rose: [2, 3, 4, 5, 10],
+  "vert-clair": [2, 3, 4, 5, 6, 10],
+  "vert-fonce": [2, 3, 4, 5, 6, 7, 10],
+  "bleu-clair": [2, 3, 4, 5, 6, 7, 8, 10],
+  "bleu-fonce": [2, 3, 4, 5, 6, 7, 8, 9, 10],
+};
 
-test("yellow belt asks the tables of 2, 3, 4, 5 and 10", () => {
-  const tables = new Set();
-  for (const q of sample("jaune")) {
-    const [a, b] = factorsOf(q);
-    const table = [a, b].find((n) => [2, 3, 4, 5, 10].includes(n));
-    assert.ok(table, q.text);
-    assert.equal(a * b, q.answer);
-    tables.add(table);
-  }
-  assert.deepEqual([...tables].sort((x, y) => x - y), [2, 3, 4, 5, 10]);
-});
-
-test("orange and green belts cover every table from 2 to 10", () => {
-  for (const id of ["orange", "verte"]) {
-    const products = new Set();
-    for (const q of sample(id, 5000)) {
+for (const [id, tables] of Object.entries(TABLE_BELTS)) {
+  test(`${id} belt only asks the tables ${tables.join(", ")}, from ×1 to ×10, both ways`, () => {
+    const used = new Set();
+    const texts = new Set();
+    for (const q of sample(id)) {
       const [a, b] = factorsOf(q);
-      assert.ok(a >= 1 && a <= 10 && b >= 1 && b <= 10, q.text);
-      assert.ok(Math.max(a, b) >= 2, q.text);
-      assert.equal(a * b, q.answer);
-      products.add(`${Math.min(a, b)}x${Math.max(a, b)}`);
+      assert.equal(a * b, q.answer, q.text);
+      const table = [a, b].find((n) => tables.includes(n));
+      assert.ok(table !== undefined, `${id}: ${q.text}`);
+      const other = a === table ? b : a;
+      assert.ok(other >= 1 && other <= 10, `${id}: ${q.text}`);
+      [a, b].filter((n) => tables.includes(n)).forEach((n) => used.add(n));
+      texts.add(q.text);
     }
-    assert.ok(products.has("7x8") && products.has("9x9") && products.has("6x7"), id);
-  }
-});
+    assert.deepEqual([...used].sort((x, y) => x - y), tables);
+    assert.ok(texts.has("2 × 7") && texts.has("7 × 2"), id);
+  });
+}
 
-test("blue belt hides one factor and expects it as the answer", () => {
-  const shapes = new Set();
-  for (const q of sample("bleue")) {
-    const left = q.text.match(/^(\d+) × \? = (\d+)$/);
-    const right = q.text.match(/^\? × (\d+) = (\d+)$/);
-    const m = left ?? right;
-    assert.ok(m, q.text);
-    assert.equal(Number(m[1]) * q.answer, Number(m[2]), q.text);
-    assert.ok(q.answer >= 1 && q.answer <= 10, q.text);
-    shapes.add(left ? "left" : "right");
-  }
-  assert.equal(shapes.size, 2);
-});
-
-test("brown belt mixes ×10, ×100 and tens times a digit", () => {
-  const kinds = new Set();
-  for (const q of sample("marron")) {
+test("black belt covers the tables from 1 to 12", () => {
+  const used = new Set();
+  for (const q of sample("noire", 6000)) {
     const [a, b] = factorsOf(q);
     assert.equal(a * b, q.answer, q.text);
-    if (b === 10) kinds.add("x10");
-    else if (b === 100) kinds.add("x100");
-    else {
-      assert.equal(a % 10, 0, q.text);
-      assert.ok(b >= 2 && b <= 9, q.text);
-      kinds.add("tens");
-    }
+    assert.ok(a >= 1 && a <= 12 && b >= 1 && b <= 12, q.text);
+    assert.ok(Math.min(a, b) <= 10, q.text);
+    used.add(a).add(b);
   }
-  assert.deepEqual([...kinds].sort(), ["tens", "x10", "x100"]);
+  for (const table of [1, 11, 12]) assert.ok(used.has(table), `table ${table}`);
 });
 
-test("black belt multiplies a two-digit number by one digit", () => {
-  for (const q of sample("noire")) {
-    const [a, b] = factorsOf(q);
-    assert.ok(a >= 12 && a <= 29 && b >= 2 && b <= 9, q.text);
-    assert.equal(a * b, q.answer);
+test("mauve belt asks exact divisions by 2 to 10", () => {
+  for (const q of sample("mauve")) {
+    const [dividend, divisor] = divisionOf(q);
+    assert.ok(divisor >= 2 && divisor <= 10, q.text);
+    assert.ok(q.answer >= 1 && q.answer <= 10, q.text);
+    assert.equal(divisor * q.answer, dividend, q.text);
+    assert.equal(q.remainder, undefined, q.text);
   }
+});
+
+for (const id of ["violette", "marron"]) {
+  test(`${id} belt asks divisions by 2 to 9 that leave a remainder`, () => {
+    const remainders = new Set();
+    for (const q of sample(id)) {
+      const [dividend, divisor] = divisionOf(q);
+      assert.ok(divisor >= 2 && divisor <= 9, q.text);
+      assert.ok(q.answer >= 1 && q.answer <= 10, q.text);
+      assert.ok(q.remainder >= 1 && q.remainder < divisor, q.text);
+      assert.equal(divisor * q.answer + q.remainder, dividend, q.text);
+      remainders.add(q.remainder);
+    }
+    assert.ok(remainders.has(1) && remainders.has(8));
+  });
+}
+
+test("violet and brown belts only differ by their target", () => {
+  assert.equal(belt("violette").generate, belt("marron").generate);
 });
 
 test("every answer fits the keypad: whole, positive, at most 4 digits", () => {
@@ -133,13 +139,34 @@ test("nextQuestion never repeats the previous question", () => {
 });
 
 test("checkAnswer waits until enough digits are typed", () => {
-  assert.equal(checkAnswer("", 56), "pending");
-  assert.equal(checkAnswer("5", 56), "pending");
-  assert.equal(checkAnswer("56", 56), "correct");
-  assert.equal(checkAnswer("57", 56), "wrong");
-  assert.equal(checkAnswer("8", 8), "correct");
-  assert.equal(checkAnswer("9", 8), "wrong");
-  assert.equal(checkAnswer("10", 100), "pending");
+  const q = { text: "7 × 8", answer: 56 };
+  assert.equal(checkAnswer("", q), "pending");
+  assert.equal(checkAnswer("5", q), "pending");
+  assert.equal(checkAnswer("56", q), "correct");
+  assert.equal(checkAnswer("57", q), "wrong");
+  assert.equal(checkAnswer("9", { text: "2 × 4", answer: 8 }), "wrong");
+  assert.equal(checkAnswer("10", { text: "10 × 10", answer: 100 }), "pending");
+});
+
+test("checkAnswer reads the quotient then the one-digit remainder", () => {
+  const q = { text: "7 ÷ 3", answer: 2, remainder: 1 };
+  assert.equal(checkAnswer("2", q), "pending");
+  assert.equal(checkAnswer("21", q), "correct");
+  assert.equal(checkAnswer("22", q), "wrong");
+  const big = { text: "52 ÷ 5", answer: 10, remainder: 2 };
+  assert.equal(checkAnswer("1", big), "pending");
+  assert.equal(checkAnswer("10", big), "pending");
+  assert.equal(checkAnswer("102", big), "correct");
+});
+
+test("checkAnswer rejects a wrong quotient before the remainder is typed", () => {
+  assert.equal(checkAnswer("3", { text: "7 ÷ 3", answer: 2, remainder: 1 }), "wrong");
+  assert.equal(checkAnswer("11", { text: "52 ÷ 5", answer: 10, remainder: 2 }), "wrong");
+});
+
+test("answerText spells the remainder out", () => {
+  assert.equal(answerText({ answer: 56 }), "56");
+  assert.equal(answerText({ answer: 2, remainder: 1 }), "2 reste 1");
 });
 
 test("a belt is earned once the best score reaches its target", () => {
@@ -173,27 +200,23 @@ test("recordScore keeps the best score per belt without mutating", () => {
 });
 
 test("roundOutcome reports a new belt the first time the target is reached", () => {
-  const white = belt("blanche");
-  assert.deepEqual(roundOutcome(white, {}, 9), {
+  assert.deepEqual(roundOutcome(belt("blanche"), {}, 9), {
     won: true, newBelt: true, newRecord: true, missing: 0, record: 9, unlocked: belt("jaune"),
   });
 });
 
 test("roundOutcome on an already earned belt is a win without new belt", () => {
-  const white = belt("blanche");
-  assert.deepEqual(roundOutcome(white, { blanche: 12 }, 10), {
+  assert.deepEqual(roundOutcome(belt("blanche"), { blanche: 12 }, 10), {
     won: true, newBelt: false, newRecord: false, missing: 0, record: 12, unlocked: null,
   });
 });
 
 test("roundOutcome on a miss tells how many answers were missing", () => {
-  const orange = belt("orange");
-  assert.deepEqual(roundOutcome(orange, { orange: 5 }, 7), {
+  assert.deepEqual(roundOutcome(belt("rose"), { rose: 5 }, 7), {
     won: false, newBelt: false, newRecord: true, missing: 3, record: 7, unlocked: null,
   });
 });
 
 test("winning the black belt unlocks nothing more", () => {
-  const black = belt("noire");
-  assert.equal(roundOutcome(black, {}, 6).unlocked, null);
+  assert.equal(roundOutcome(belt("noire"), {}, 20).unlocked, null);
 });

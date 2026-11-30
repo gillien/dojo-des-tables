@@ -1,7 +1,7 @@
 # Dojo des Tables
 
-Jeu de calcul mental pour s'entraîner aux multiplications : 60 secondes pour donner assez de bonnes
-réponses et gagner la ceinture suivante, de la blanche à la noire. Les règles et les étapes du projet
+Jeu de calcul mental pour s'entraîner aux multiplications et aux divisions : 60 secondes pour donner assez de bonnes
+réponses et gagner la ceinture suivante, de la blanche à la noire (12 ceintures). Les règles et les étapes du projet
 sont dans [PLAN.md](PLAN.md).
 
 L'application fonctionne entièrement hors-ligne. Elle s'installe sur un téléphone Android à partir d'un
@@ -54,6 +54,8 @@ Ce qu'il faut vérifier :
 - **Mauvaise réponse** : la case tremble et devient rouge, puis s'efface (la vibration ne se sent que sur le téléphone).
 - **« Passer »** : change de calcul ; il apparaîtra dans « À revoir » avec la mention « passé ».
 - **Fin des 60 s** : « Temps écoulé ! », puis l'écran Résultat avec les calculs ratés et leur réponse.
+- **Division avec reste** (ceintures Violette et Marron) : une fois le quotient tapé, la case « reste »
+  s'active toute seule.
 - **Ceintures** : en atteignant l'objectif, la ceinture suivante se débloque sur l'accueil.
 - **Rejouer une ceinture gagnée** : la toucher dans la liste « Mes ceintures », puis « Jouer ».
 

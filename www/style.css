@@ -211,6 +211,10 @@ h2 { font-size: 20px; font-weight: 700; }
   font-weight: 800;
 }
 .answer.empty { color: #B9A98F; }
+.answer-row { display: flex; align-items: center; justify-content: center; gap: 10px; }
+.answer-row.split .answer { min-width: 96px; }
+.answer-row.split .answer.active { border-style: solid; border-color: var(--ink); }
+.remainder-label { font-size: 20px; font-weight: 800; color: var(--muted); }
 .question-card.wrong .answer { color: var(--red); }
 
 .keypad { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
