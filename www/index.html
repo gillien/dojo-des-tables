@@ -66,9 +66,10 @@
       </div>
     </div>
 
-    <div class="score-line">
+    <div id="play-score-line" class="score-line">
       <span id="score" class="score"></span>
       <span id="score-target" class="score-target"></span>
+      <span id="goal-badge" class="goal-badge" role="status" hidden></span>
     </div>
 
     <section id="question-card" class="question-card">
@@ -98,9 +99,10 @@
     </div>
 
     <div id="time-up" class="overlay" hidden>
-      <div class="overlay-card">
-        <span class="overlay-title">Temps écoulé&nbsp;!</span>
-        <span id="time-up-score" class="overlay-score"></span>
+      <div id="time-up-card" class="overlay-card">
+        <span id="time-up-belt" class="time-up-belt"></span>
+        <span id="time-up-title" class="overlay-title"></span>
+        <span id="time-up-message" class="overlay-score"></span>
         <button id="see-result-button" class="primary" type="button">Voir le résultat</button>
       </div>
     </div>
@@ -125,10 +127,13 @@
     </section>
 
     <div class="result-actions">
+      <button id="next-belt-button" class="primary big next-belt" type="button" hidden></button>
       <button id="home-button" class="secondary" type="button">Accueil</button>
       <button id="replay-button" class="primary" type="button">Rejouer</button>
     </div>
   </main>
+
+  <div id="confetti" class="confetti" aria-hidden="true" hidden></div>
 
 </body>
 </html>

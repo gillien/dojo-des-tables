@@ -14,6 +14,7 @@ import {
 const STORAGE_KEY = "dojo-des-tables.best";
 const WRONG_PAUSE_MS = 450;
 const HURRY_SECONDS = 10;
+const CONFETTI_MS = 4000;
 
 const $ = (id) => document.getElementById(id);
 
@@ -21,6 +22,7 @@ let best = loadBest();
 let selectedIndex = currentBeltIndex(best);
 let round = null;
 let lastOutcome = null;
+let confettiTimer = null;
 
 function loadBest() {
   try {
@@ -50,7 +52,8 @@ function beltSvg(color, width, { tails = true } = {}) {
 const CHECK_ICON = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg>`;
 const LOCK_ICON = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6B5B4B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Verrouillée"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>`;
 
-const plural = (n, word) => `${n} ${word}${n > 1 ? "s" : ""}`;
+const PLAY_ICON = `<svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/></svg>`;
+const goodAnswers = (n) => `${n} ${n > 1 ? "bonnes réponses" : "bonne réponse"}`;
 
 function show(screenId) {
   for (const screen of document.querySelectorAll(".screen")) {
@@ -122,6 +125,8 @@ function startRound(belt) {
   $("play-belt").innerHTML = `${beltSvg(belt.color, 34, { tails: false })}Ceinture ${belt.name}`;
   $("score-target").textContent = `/ ${belt.target} bonnes réponses`;
   $("time-up").hidden = true;
+  $("goal-badge").hidden = true;
+  $("score-target").hidden = false;
   renderQuestion();
   renderScore();
   tick();
@@ -191,6 +196,7 @@ function press(digit) {
     round.score += 1;
     rememberMissed(false);
     renderScore();
+    if (round.score === round.belt.target) reachGoal();
     goToNextQuestion();
   } else if (result === "wrong") {
     showWrong();
@@ -215,6 +221,40 @@ function showWrong() {
     round.input = "";
     renderInput();
   }, WRONG_PAUSE_MS);
+}
+
+function reachGoal() {
+  const { belt } = round;
+  $("goal-badge").textContent = isEarned(belt, best)
+    ? "Objectif atteint\u00A0!"
+    : `Ceinture ${belt.name} gagnée\u00A0!`;
+  $("goal-badge").hidden = false;
+  $("score-target").hidden = true;
+  celebrate(belt.color);
+}
+
+function celebrate(color) {
+  const colors = [color, "#B8322A", "#FFD60A", "#2B7A3F", "#1F4FB8", "#FF7EB6"];
+  const box = $("confetti");
+  box.innerHTML = Array.from({ length: 70 }, (_, i) => {
+    const style = [
+      `left: ${(Math.random() * 100).toFixed(1)}%`,
+      `background: ${colors[i % colors.length]}`,
+      `animation-delay: ${(Math.random() * 0.5).toFixed(2)}s`,
+      `animation-duration: ${(2 + Math.random() * 1.5).toFixed(2)}s`,
+    ].join("; ");
+    return `<i style="${style}"></i>`;
+  }).join("");
+  box.hidden = false;
+  clearTimeout(confettiTimer);
+  confettiTimer = setTimeout(() => {
+    box.hidden = true;
+    box.innerHTML = "";
+  }, CONFETTI_MS);
+
+  const haptics = window.Capacitor?.Plugins?.Haptics;
+  if (haptics) haptics.notification({ type: "SUCCESS" });
+  else navigator.vibrate?.([80, 60, 80, 60, 160]);
 }
 
 function vibrate() {
@@ -248,18 +288,36 @@ function stopRound() {
   round.over = true;
 }
 
-function endRound() {
-  stopRound();
-  rememberMissed(false);
+function saveRound() {
   lastOutcome = roundOutcome(round.belt, best, round.score);
   best = recordScore(best, round.belt.id, round.score);
   saveBest();
-  $("time-up-score").textContent = plural(round.score, "bonne réponse");
+}
+
+function endRound() {
+  stopRound();
+  rememberMissed(false);
+  saveRound();
+
+  const { belt, score } = round;
+  const answers = goodAnswers(score);
+  $("time-up-card").classList.toggle("celebrate", lastOutcome.newBelt);
+  $("time-up-belt").innerHTML = lastOutcome.newBelt ? beltSvg(belt.color, 180) : "";
+  if (lastOutcome.newBelt) {
+    $("time-up-title").textContent = "Nouvelle ceinture\u00A0!";
+    $("time-up-message").textContent = `Tu as gagné la ceinture ${belt.name} avec ${answers}`;
+    celebrate(belt.color);
+  } else {
+    $("time-up-title").textContent = lastOutcome.won ? "Objectif atteint\u00A0!" : "Temps écoulé\u00A0!";
+    $("time-up-message").textContent = answers;
+  }
   $("time-up").hidden = false;
 }
 
 $("quit-button").addEventListener("click", () => {
   stopRound();
+  saveRound();
+  selectedIndex = currentBeltIndex(best);
   renderHome();
 });
 
@@ -286,9 +344,19 @@ function renderResult() {
   } else {
     $("result-title").textContent = "Presque\u00A0!";
     $("result-message").textContent = isEarned(belt, best)
-      ? `Encore ${plural(outcome.missing, "bonne réponse")} pour atteindre l'objectif`
-      : `Encore ${plural(outcome.missing, "bonne réponse")} pour gagner la ceinture ${belt.name}`;
+      ? `Encore ${goodAnswers(outcome.missing)} pour atteindre l'objectif`
+      : `Encore ${goodAnswers(outcome.missing)} pour gagner la ceinture ${belt.name}`;
   }
+
+  const next = outcome.unlocked;
+  $("next-belt-button").hidden = !next;
+  if (next) {
+    $("next-belt-button").setAttribute("aria-label", `Jouer la ceinture ${next.name}`);
+    $("next-belt-button").innerHTML = `${beltSvg(next.color, 56, { tails: false })}
+      <span class="next-belt-text"><small>Ceinture suivante</small>${next.name}</span>
+      ${PLAY_ICON}`;
+  }
+  $("replay-button").className = next ? "secondary" : "primary";
 
   $("result-chips").innerHTML = [
     outcome.newRecord
@@ -309,6 +377,11 @@ function renderResult() {
 }
 
 $("replay-button").addEventListener("click", () => startRound(round.belt));
+
+$("next-belt-button").addEventListener("click", () => {
+  selectedIndex = BELTS.indexOf(lastOutcome.unlocked);
+  startRound(lastOutcome.unlocked);
+});
 
 $("home-button").addEventListener("click", () => {
   selectedIndex = currentBeltIndex(best);

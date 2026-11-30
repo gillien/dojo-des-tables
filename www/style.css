@@ -296,6 +296,56 @@ h2 { font-size: 20px; font-weight: 700; }
 
 .result-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 
+/* Ceinture gagnée */
+
+.goal-badge {
+  background: #FFD60A;
+  border: 2px solid #E0B800;
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 16px;
+  font-weight: 800;
+  animation: pop 0.5s ease-out both;
+}
+
+.time-up-belt:empty { display: none; }
+.overlay-card.celebrate { background: #FFF4CC; border: 3px solid #F2C230; }
+.overlay-card.celebrate .overlay-title { color: var(--red); font-size: 36px; }
+.overlay-card.celebrate .overlay-score { color: var(--ink); }
+.overlay-card.celebrate .time-up-belt { animation: pop 0.6s ease-out both; }
+
+.primary.next-belt {
+  grid-column: 1 / -1;
+  height: 76px;
+  padding: 0 20px;
+  justify-content: space-between;
+  font-size: 26px;
+  animation: pop 0.5s 0.3s ease-out both;
+}
+.next-belt-text { flex: 1; display: flex; flex-direction: column; align-items: flex-start; line-height: 1.05; }
+.next-belt-text small { font-family: Nunito, sans-serif; font-size: 12px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; }
+
+.result-card.new-belt { background: #FFF4CC; border-color: #F2C230; box-shadow: 0 6px 0 #F2C230; }
+.result-card.new-belt .result-title { font-size: 40px; }
+
+.confetti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 10; }
+.confetti i {
+  position: absolute;
+  top: -24px;
+  width: 10px;
+  height: 16px;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px rgba(43, 33, 24, 0.2);
+  animation-name: confetti-fall;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+@keyframes confetti-fall {
+  from { transform: translateY(0) rotate(0deg); }
+  to { transform: translateY(110vh) rotate(720deg); }
+}
+
 @keyframes shake {
   0%, 100% { transform: translateX(0); }
   20% { transform: translateX(-12px); }
@@ -311,5 +361,7 @@ h2 { font-size: 20px; font-weight: 700; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .question-card.shake, .result-card.new-belt #result-belt { animation: none; }
+  .question-card.shake, .result-card.new-belt #result-belt,
+  .goal-badge, .overlay-card.celebrate .time-up-belt, .next-belt { animation: none; }
+  .confetti { display: none; }
 }
