@@ -1,7 +1,7 @@
 import {
   BELTS,
   ROUND_SECONDS,
-  nextQuestion,
+  drawQuestion,
   checkAnswer,
   answerText,
   isEarned,
@@ -105,9 +105,11 @@ $("play-button").addEventListener("click", () => startRound(BELTS[selectedIndex]
 // Partie
 
 function startRound(belt) {
+  const deck = [];
   round = {
     belt,
-    question: nextQuestion(belt, null),
+    deck,
+    question: drawQuestion(belt, deck, null),
     input: "",
     score: 0,
     missed: [],
@@ -175,7 +177,7 @@ function rememberMissed(skipped) {
 }
 
 function goToNextQuestion() {
-  round.question = nextQuestion(round.belt, round.question);
+  round.question = drawQuestion(round.belt, round.deck, round.question);
   round.input = "";
   round.wrongOnce = false;
   renderQuestion();

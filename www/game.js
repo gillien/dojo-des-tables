@@ -1,33 +1,35 @@
 export const ROUND_SECONDS = 60;
 
-const randInt = (rng, min, max) => min + Math.floor(rng() * (max - min + 1));
-const pick = (rng, list) => list[Math.floor(rng() * list.length)];
 const range = (min, max) => Array.from({ length: max - min + 1 }, (_, i) => min + i);
 
 const multiplication = (a, b) => ({ text: `${a} × ${b}`, answer: a * b });
 
-function tableQuestion(rng, tables) {
-  const table = pick(rng, tables);
-  const multiplier = randInt(rng, 1, 10);
-  return rng() < 0.5 ? multiplication(table, multiplier) : multiplication(multiplier, table);
+function uniqueByText(questions) {
+  return [...new Map(questions.map((q) => [q.text, q])).values()];
 }
 
-function exactDivision(rng) {
-  const divisor = randInt(rng, 2, 10);
-  const quotient = randInt(rng, 1, 10);
-  return { text: `${divisor * quotient} ÷ ${divisor}`, answer: quotient };
-}
+const tableQuestions = (tables) =>
+  uniqueByText(tables.flatMap((table) =>
+    range(1, 10).flatMap((m) => [multiplication(table, m), multiplication(m, table)])
+  ));
 
-function divisionWithRemainder(rng) {
-  const divisor = randInt(rng, 2, 9);
-  const quotient = randInt(rng, 1, 10);
-  const remainder = randInt(rng, 1, divisor - 1);
-  return { text: `${divisor * quotient + remainder} ÷ ${divisor}`, answer: quotient, remainder };
-}
+const exactDivisions = range(2, 10).flatMap((divisor) =>
+  range(1, 10).map((quotient) => ({ text: `${divisor * quotient} ÷ ${divisor}`, answer: quotient }))
+);
+
+const divisionsWithRemainder = range(2, 9).flatMap((divisor) =>
+  range(1, 10).flatMap((quotient) =>
+    range(1, divisor - 1).map((remainder) => ({
+      text: `${divisor * quotient + remainder} ÷ ${divisor}`,
+      answer: quotient,
+      remainder,
+    }))
+  )
+);
 
 const tablesBelt = (id, name, color, target, skill, tables) => ({
   id, name, color, target, skill,
-  generate: (rng) => tableQuestion(rng, tables),
+  questions: tableQuestions(tables),
 });
 
 export const BELTS = [
@@ -42,26 +44,34 @@ export const BELTS = [
   {
     id: "mauve", name: "Mauve", color: "#C9A0DC", target: 10,
     skill: "Divisions sans reste : 56 ÷ 7",
-    generate: exactDivision,
+    questions: exactDivisions,
   },
   {
     id: "violette", name: "Violette", color: "#7B2FBE", target: 6,
     skill: "Divisions avec reste : 7 ÷ 3",
-    generate: divisionWithRemainder,
+    questions: divisionsWithRemainder,
   },
   {
     id: "marron", name: "Marron", color: "#7B4A26", target: 10,
     skill: "Divisions avec reste, plus vite",
-    generate: divisionWithRemainder,
+    questions: divisionsWithRemainder,
   },
   tablesBelt("noire", "Noire", "#151515", 20, "Tables de 1 à 12", range(1, 12)),
 ];
 
-export function nextQuestion(belt, previous, rng = Math.random) {
-  let question;
-  do question = belt.generate(rng);
-  while (question.text === previous?.text);
-  return question;
+function shuffledQuestions(belt, previous, rng = Math.random) {
+  const deck = [...belt.questions];
+  for (let i = deck.length - 1; i > 0; i--) {
+    const j = Math.floor(rng() * (i + 1));
+    [deck[i], deck[j]] = [deck[j], deck[i]];
+  }
+  if (deck.length > 1 && deck.at(-1).text === previous?.text) [deck[0], deck[deck.length - 1]] = [deck.at(-1), deck[0]];
+  return deck;
+}
+
+export function drawQuestion(belt, deck, previous, rng = Math.random) {
+  if (deck.length === 0) deck.push(...shuffledQuestions(belt, previous, rng));
+  return deck.pop();
 }
 
 export function checkAnswer(input, question) {

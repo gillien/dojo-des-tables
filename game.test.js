@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
   BELTS,
-  nextQuestion,
+  drawQuestion,
   checkAnswer,
   answerText,
   isEarned,
@@ -14,9 +14,7 @@ import {
 
 const belt = (id) => BELTS.find((b) => b.id === id);
 
-function sample(id, count = 4000) {
-  return Array.from({ length: count }, () => belt(id).generate(Math.random));
-}
+const sample = (id) => belt(id).questions;
 
 function factorsOf(question) {
   const m = question.text.match(/^(\d+) × (\d+)$/);
@@ -82,7 +80,7 @@ for (const [id, tables] of Object.entries(TABLE_BELTS)) {
 
 test("black belt covers the tables from 1 to 12", () => {
   const used = new Set();
-  for (const q of sample("noire", 6000)) {
+  for (const q of sample("noire")) {
     const [a, b] = factorsOf(q);
     assert.equal(a * b, q.answer, q.text);
     assert.ok(a >= 1 && a <= 12 && b >= 1 && b <= 12, q.text);
@@ -118,23 +116,46 @@ for (const id of ["violette", "marron"]) {
 }
 
 test("violet and brown belts only differ by their target", () => {
-  assert.equal(belt("violette").generate, belt("marron").generate);
+  assert.deepEqual(belt("violette").questions, belt("marron").questions);
 });
 
 test("every answer fits the keypad: whole, positive, at most 4 digits", () => {
   for (const b of BELTS) {
-    for (const q of sample(b.id, 1000)) {
+    for (const q of sample(b.id)) {
       assert.ok(Number.isInteger(q.answer) && q.answer > 0 && q.answer < 10000, `${b.id}: ${q.text}`);
     }
   }
 });
 
-test("nextQuestion never repeats the previous question", () => {
-  let previous = null;
-  for (let i = 0; i < 500; i++) {
-    const q = nextQuestion(BELTS[0], previous);
-    assert.notEqual(q.text, previous?.text);
-    previous = q;
+test("every belt lists each calculation only once", () => {
+  for (const b of BELTS) {
+    const texts = b.questions.map((q) => q.text);
+    assert.equal(new Set(texts).size, texts.length, b.id);
+  }
+});
+
+test("drawQuestion asks every calculation once before repeating any", () => {
+  for (const b of BELTS) {
+    const deck = [];
+    const seen = new Set();
+    let previous = null;
+    for (let i = 0; i < b.questions.length; i++) {
+      previous = drawQuestion(b, deck, previous);
+      assert.ok(!seen.has(previous.text), `${b.id}: ${previous.text} asked twice`);
+      seen.add(previous.text);
+    }
+    assert.equal(seen.size, b.questions.length, b.id);
+  }
+});
+
+test("drawQuestion reshuffles once everything was asked, never repeating the last one", () => {
+  const b = belt("blanche");
+  for (let run = 0; run < 200; run++) {
+    const deck = [];
+    let previous = null;
+    for (let i = 0; i < b.questions.length; i++) previous = drawQuestion(b, deck, previous);
+    const next = drawQuestion(b, deck, previous);
+    assert.notEqual(next.text, previous.text);
   }
 });
 
