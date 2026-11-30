@@ -59,11 +59,9 @@ Ce qu'il faut vérifier :
 - **Ceintures** : en atteignant l'objectif, la ceinture suivante se débloque sur l'accueil.
 - **Rejouer une ceinture gagnée** : la toucher dans la liste « Mes ceintures », puis « Jouer ».
 
-Remettre la progression à zéro (dans la console des outils de développement) :
-
-```js
-localStorage.removeItem("dojo-des-tables.best"); location.reload();
-```
+Remettre la progression à zéro : sur l'accueil, **appuyer 3 secondes sur le titre « Dojo des Tables »**,
+puis toucher « Tout effacer ». Le geste est volontairement caché pour qu'un enfant ne le trouve pas par
+hasard ; il marche de la même façon sur le téléphone.
 
 Lancer les tests automatiques des règles du jeu :
 

@@ -39,6 +39,7 @@ html, body {
   -webkit-tap-highlight-color: transparent;
   user-select: none;
   -webkit-user-select: none;
+  -webkit-touch-callout: none;
   overscroll-behavior: none;
 }
 
@@ -264,8 +265,9 @@ h2 { font-size: 20px; font-weight: 700; }
   gap: 14px;
   text-align: center;
 }
-.overlay-card .primary { width: 100%; }
-.overlay-title { font-family: var(--title); font-size: 32px; font-weight: 800; }
+.overlay-card .primary, .overlay-card .secondary { width: 100%; }
+.secondary.danger { color: var(--red); border-color: var(--red); }
+.overlay-title { font-family: var(--title); font-size: 32px; font-weight: 800; line-height: 1.1; }
 .overlay-score { font-size: 18px; font-weight: 700; color: var(--muted); }
 
 /* Résultat */

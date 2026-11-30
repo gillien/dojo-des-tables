@@ -15,7 +15,7 @@
     <header class="home-header">
       <div>
         <span class="eyebrow">Bienvenue au</span>
-        <h1>Dojo des Tables</h1>
+        <h1 id="home-title">Dojo des Tables</h1>
       </div>
     </header>
 
@@ -46,6 +46,15 @@
 
     <h2>Mes ceintures</h2>
     <ul id="belt-list" class="belt-list"></ul>
+
+    <div id="reset-dialog" class="overlay" role="dialog" aria-modal="true" aria-labelledby="reset-title" hidden>
+      <div class="overlay-card">
+        <span id="reset-title" class="overlay-title">Tout recommencer&nbsp;?</span>
+        <span class="overlay-score">Toutes les ceintures et tous les records seront effacés.</span>
+        <button id="reset-cancel" class="primary" type="button">Annuler</button>
+        <button id="reset-confirm" class="secondary danger" type="button">Tout effacer</button>
+      </div>
+    </div>
   </main>
 
   <main id="play" class="screen" hidden>

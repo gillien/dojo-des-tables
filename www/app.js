@@ -16,6 +16,7 @@ const WRONG_PAUSE_MS = 450;
 const RIGHT_PAUSE_MS = 400;
 const HURRY_SECONDS = 10;
 const CONFETTI_MS = 4000;
+const RESET_HOLD_MS = 3000;
 
 const $ = (id) => document.getElementById(id);
 
@@ -402,6 +403,32 @@ $("next-belt-button").addEventListener("click", () => {
 
 $("home-button").addEventListener("click", () => {
   selectedIndex = currentBeltIndex(best);
+  renderHome();
+});
+
+// Remise à zéro, cachée derrière un appui long sur le titre de l'accueil
+
+let resetHold = null;
+
+$("home-title").addEventListener("pointerdown", () => {
+  resetHold = setTimeout(() => {
+    $("reset-dialog").hidden = false;
+  }, RESET_HOLD_MS);
+});
+
+for (const type of ["pointerup", "pointerleave", "pointercancel"]) {
+  $("home-title").addEventListener(type, () => clearTimeout(resetHold));
+}
+
+$("reset-cancel").addEventListener("click", () => {
+  $("reset-dialog").hidden = true;
+});
+
+$("reset-confirm").addEventListener("click", () => {
+  best = {};
+  saveBest();
+  selectedIndex = 0;
+  $("reset-dialog").hidden = true;
   renderHome();
 });
 
