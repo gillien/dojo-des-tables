@@ -13,6 +13,7 @@ import {
 
 const STORAGE_KEY = "dojo-des-tables.best";
 const WRONG_PAUSE_MS = 450;
+const RIGHT_PAUSE_MS = 400;
 const HURRY_SECONDS = 10;
 const CONFETTI_MS = 4000;
 
@@ -195,9 +196,10 @@ function press(digit) {
   if (result === "correct") {
     round.score += 1;
     rememberMissed(false);
+    round.wrongOnce = false;
     renderScore();
     if (round.score === round.belt.target) reachGoal();
-    goToNextQuestion();
+    showRight();
   } else if (result === "wrong") {
     showWrong();
   } else {
@@ -205,7 +207,22 @@ function press(digit) {
   }
 }
 
+function showRight() {
+  const current = round;
+  round.paused = true;
+  renderInput();
+  const card = $("question-card");
+  card.classList.add("right");
+  setTimeout(() => {
+    card.classList.remove("right");
+    if (round !== current || round.over) return;
+    round.paused = false;
+    goToNextQuestion();
+  }, RIGHT_PAUSE_MS);
+}
+
 function showWrong() {
+  const current = round;
   round.wrongOnce = true;
   round.paused = true;
   renderInput();
@@ -216,7 +233,7 @@ function showWrong() {
   card.classList.add("shake", "wrong");
   setTimeout(() => {
     card.classList.remove("wrong");
-    if (!round || round.over) return;
+    if (round !== current || round.over) return;
     round.paused = false;
     round.input = "";
     renderInput();

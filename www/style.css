@@ -216,6 +216,14 @@ h2 { font-size: 20px; font-weight: 700; }
 .answer-row.split .answer.active { border-style: solid; border-color: var(--ink); }
 .remainder-label { font-size: 20px; font-weight: 800; color: var(--muted); }
 .question-card.wrong .answer { color: var(--red); }
+.question-card.right { border-color: var(--green); }
+.question-card.right .answer-row .answer {
+  color: var(--green);
+  background: var(--green-bg);
+  border-style: solid;
+  border-color: var(--green);
+  animation: bump 0.3s ease-out;
+}
 
 .keypad { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
 .keypad button {
@@ -354,6 +362,10 @@ h2 { font-size: 20px; font-weight: 700; }
   80% { transform: translateX(4px); }
 }
 
+@keyframes bump {
+  50% { transform: scale(1.12); }
+}
+
 @keyframes pop {
   0% { transform: scale(0.6); opacity: 0; }
   70% { transform: scale(1.08); opacity: 1; }
@@ -362,6 +374,7 @@ h2 { font-size: 20px; font-weight: 700; }
 
 @media (prefers-reduced-motion: reduce) {
   .question-card.shake, .result-card.new-belt #result-belt,
-  .goal-badge, .overlay-card.celebrate .time-up-belt, .next-belt { animation: none; }
+  .goal-badge, .overlay-card.celebrate .time-up-belt, .next-belt,
+  .question-card.right .answer-row .answer { animation: none; }
   .confetti { display: none; }
 }
