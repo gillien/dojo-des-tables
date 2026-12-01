@@ -33,6 +33,12 @@ un nombre minimum de bonnes réponses. Réussir = gagner la ceinture suivante, c
 | 12 | Noire | Tables de 1 à 12 | 12 × 7 | 20 |
 
 - Toutes les règles sont dans une seule liste (`BELTS` dans `www/game.js`) : changer une règle = modifier une ligne.
+- Variété des calculs dans une partie :
+  - un calcul ne revient pas tant que tous les autres de la ceinture ne sont pas passés, et 2 × 7 / 7 × 2 comptent
+    comme un seul calcul (le sens est tiré au hasard) ;
+  - pas de ×1 (sauf ceinture Noire, qui contient la table de 1) et ×10 limité à environ 1 calcul sur 5 (sauf Blanche) ;
+  - la table ajoutée par la ceinture (5 en Jaune… 9 en Bleu foncé, 11 et 12 en Noire) revient dans environ 40 % des calculs ;
+  - deux calculs qui se suivent n'ont aucun nombre en commun (sauf en Blanche, où c'est souvent impossible).
 
 ## 3. Écrans
 
