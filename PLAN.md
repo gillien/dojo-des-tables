@@ -53,6 +53,8 @@ un nombre minimum de bonnes réponses. Réussir = gagner la ceinture suivante, c
 
 - Application web (HTML/CSS/JS, sans framework) emballée en **APK Android avec Capacitor**. Vibration via le plugin `@capacitor/haptics`.
 - Fonctionne 100 % hors-ligne, sans serveur ni hébergement.
+- Même code emballé pour iPhone (projet `ios/`), installé depuis Xcode avec un identifiant Apple gratuit :
+  l'appli est à réinstaller tous les 7 jours (voir README.md, section 6).
 - Progression (records par ceinture) sauvegardée sur le téléphone (localStorage).
 - La logique du jeu (`game.js`) est séparée de l'interface et testée avec `node --test`.
 

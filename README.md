@@ -4,8 +4,9 @@ Jeu de calcul mental pour s'entraîner aux multiplications et aux divisions : 60
 réponses et gagner la ceinture suivante, de la blanche à la noire (12 ceintures). Les règles et les étapes du projet
 sont dans [PLAN.md](PLAN.md).
 
-L'application fonctionne entièrement hors-ligne. Elle s'installe sur un téléphone Android à partir d'un
-fichier `.apk`, sans Play Store.
+L'application fonctionne entièrement hors-ligne. Elle s'installe sans passer par les stores :
+- sur Android, à partir d'un fichier `.apk` (sections 3 à 5) ;
+- sur iPhone, depuis Xcode avec un câble et un identifiant Apple gratuit (section 6).
 
 ---
 
@@ -82,7 +83,7 @@ installe sur les téléphones.
 
 ---
 
-## 4. Installer sur un téléphone (sans Play Store)
+## 4. Installer sur un téléphone Android (sans Play Store)
 
 ### a. Copier le fichier sur le téléphone
 
@@ -143,6 +144,52 @@ Désinstaller l'application efface aussi la progression.
 
 ---
 
+## 6. Installer sur un iPhone (avec Xcode, compte Apple gratuit)
+
+Apple n'accepte pas de fichier à copier comme l'APK : l'appli s'installe depuis Xcode, iPhone branché au Mac.
+Avec un identifiant Apple gratuit, **l'appli s'arrête au bout de 7 jours** : il faut alors rebrancher
+l'iPhone et la réinstaller (étape c). La progression de l'enfant est conservée, tant qu'on ne supprime pas l'appli.
+
+### a. Préparer le Mac (une seule fois)
+
+1. Activer Xcode (déjà installé) et ses composants ; le mot de passe administrateur du Mac est demandé :
+
+   ```sh
+   sudo xcode-select -s /Applications/Xcode.app/Contents/Developer
+   sudo xcodebuild -runFirstLaunch
+   ```
+
+2. Ouvrir Xcode › **Réglages** › **Comptes** › **+** › **Apple ID**, et se connecter avec son identifiant Apple.
+
+### b. Préparer l'iPhone (une seule fois par iPhone)
+
+1. Brancher l'iPhone au Mac avec un câble, déverrouiller l'iPhone et toucher **Faire confiance**.
+2. Sur l'iPhone : *Réglages › Confidentialité et sécurité › **Mode développeur*** → activer, puis redémarrer
+   l'iPhone et confirmer. (L'option apparaît après avoir branché l'iPhone une première fois avec Xcode ouvert.)
+
+### c. Installer (ou réinstaller tous les 7 jours)
+
+1. Dans le dossier du projet :
+
+   ```sh
+   npm run ios
+   ```
+
+   Xcode s'ouvre sur le projet.
+2. **La première fois seulement** : dans la colonne de gauche, cliquer sur **App** (icône bleue), onglet
+   **Signing & Capabilities**, puis choisir dans **Team** : *ton nom (Personal Team)*.
+   Si Xcode affiche une erreur sur l'identifiant `fr.dojodestables.app` (déjà pris par quelqu'un), remplacer
+   **Bundle Identifier** par un identifiant à soi, par exemple `fr.dojodestables.famille`.
+3. En haut de la fenêtre, choisir l'**iPhone branché** comme destination, puis cliquer sur **▶**.
+4. **La première fois sur chaque iPhone**, iOS refuse d'ouvrir l'appli (« Développeur non approuvé ») :
+   sur l'iPhone, *Réglages › Général › **VPN et gestion de l'appareil*** › ton identifiant Apple ›
+   **Faire confiance**. Puis relancer l'appli depuis son icône.
+
+Limites du compte gratuit : 3 applis installées de cette façon au maximum par iPhone, et la réinstallation
+toutes les semaines. Pour une appli valable un an, il faut le programme Apple Developer (99 € par an).
+
+---
+
 ## Organisation du projet
 
 | Chemin | Contenu |
@@ -153,4 +200,5 @@ Désinstaller l'application efface aussi la progression.
 | `www/fonts/` | polices embarquées (pour fonctionner hors-ligne) |
 | `game.test.js` | tests des règles (`npm test`) |
 | `android/` | projet Android généré par Capacitor |
+| `ios/` | projet iPhone généré par Capacitor (s'ouvre avec `npm run ios`) |
 | `scripts/build-apk.sh` | fabrication de l'APK (`npm run apk`) |
