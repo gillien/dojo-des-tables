@@ -76,4 +76,4 @@ un nombre minimum de bonnes réponses. Réussir = gagner la ceinture suivante, c
 
 ## Hors périmètre (v1)
 
-Additions et soustractions, plusieurs profils, statistiques détaillées, sons, mode chronométré libre, publication sur le Play Store.
+Additions et soustractions, plusieurs profils, statistiques détaillées, sons, mode chronométré libre.

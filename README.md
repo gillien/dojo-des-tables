@@ -212,6 +212,7 @@ Le Play Store n'accepte pas l'APK de la section 3 : il veut un fichier `.aab` si
    ```
 
    Résultat : `dist/dojo-des-tables.aab`, à envoyer dans la Play Console (*Tester et publier › Versions*).
+   Textes de la fiche, images et réponses aux formulaires : voir [store/README.md](store/README.md).
 
 3. Pour chaque nouvelle version envoyée, augmenter `versionCode` (1, 2, 3...) et `versionName` dans
    `android/app/build.gradle` : Google refuse un fichier dont le `versionCode` a déjà été utilisé.
