@@ -190,6 +190,34 @@ toutes les semaines. Pour une appli valable un an, il faut le programme Apple De
 
 ---
 
+## 7. Préparer la version Play Store (fichier AAB signé)
+
+Le Play Store n'accepte pas l'APK de la section 3 : il veut un fichier `.aab` signé avec une **clé d'upload**.
+
+1. Créer la clé (une seule fois) :
+
+   ```sh
+   npm run upload-key
+   ```
+
+   Elle est rangée hors du projet, dans `~/.dojo-des-tables/` (`upload-key.jks` + `keystore.properties` qui contient
+   le mot de passe). **Sauvegarder ces deux fichiers** (gestionnaire de mots de passe, clé USB). Comme Google
+   re-signe l'appli avec sa propre clé (« Play App Signing »), une clé d'upload perdue peut être remplacée en
+   contactant le support Google, mais c'est long.
+
+2. Fabriquer le fichier :
+
+   ```sh
+   npm run aab
+   ```
+
+   Résultat : `dist/dojo-des-tables.aab`, à envoyer dans la Play Console (*Tester et publier › Versions*).
+
+3. Pour chaque nouvelle version envoyée, augmenter `versionCode` (1, 2, 3...) et `versionName` dans
+   `android/app/build.gradle` : Google refuse un fichier dont le `versionCode` a déjà été utilisé.
+
+---
+
 ## Organisation du projet
 
 | Chemin | Contenu |
@@ -202,3 +230,5 @@ toutes les semaines. Pour une appli valable un an, il faut le programme Apple De
 | `android/` | projet Android généré par Capacitor |
 | `ios/` | projet iPhone généré par Capacitor (s'ouvre avec `npm run ios`) |
 | `scripts/build-apk.sh` | fabrication de l'APK (`npm run apk`) |
+| `scripts/build-aab.sh` | fabrication de l'AAB signé pour le Play Store (`npm run aab`) |
+| `scripts/create-upload-key.sh` | création de la clé d'upload (`npm run upload-key`) |

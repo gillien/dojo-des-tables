@@ -6,7 +6,9 @@
     "test": "node --test",
     "start": "python3 -m http.server 8000 -d www",
     "apk": "sh scripts/build-apk.sh",
-    "ios": "npx cap sync ios && npx cap open ios"
+    "ios": "npx cap sync ios && npx cap open ios",
+    "upload-key": "sh scripts/create-upload-key.sh",
+    "aab": "sh scripts/build-aab.sh"
   },
   "dependencies": {
     "@capacitor/android": "^8.6.3",
