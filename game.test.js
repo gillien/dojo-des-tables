@@ -4,6 +4,7 @@ import {
   BELTS,
   drawQuestion,
   checkAnswer,
+  canType,
   answerText,
   isEarned,
   isUnlocked,
@@ -246,30 +247,41 @@ test("drawQuestion reshuffles once everything was asked, never repeating the las
   }
 });
 
-test("checkAnswer waits until enough digits are typed", () => {
+test("checkAnswer judges the submitted answer, whatever its length", () => {
   const q = { text: "7 × 8", answer: 56 };
-  assert.equal(checkAnswer("", q), "pending");
-  assert.equal(checkAnswer("5", q), "pending");
+  assert.equal(checkAnswer("", q), "incomplete");
+  assert.equal(checkAnswer("5", q), "wrong");
   assert.equal(checkAnswer("56", q), "correct");
   assert.equal(checkAnswer("57", q), "wrong");
-  assert.equal(checkAnswer("9", { text: "2 × 4", answer: 8 }), "wrong");
-  assert.equal(checkAnswer("10", { text: "10 × 10", answer: 100 }), "pending");
+  assert.equal(checkAnswer("560", q), "wrong");
+  assert.equal(checkAnswer("10", { text: "10 × 10", answer: 100 }), "wrong");
 });
 
-test("checkAnswer reads the quotient then the one-digit remainder", () => {
+test("checkAnswer needs the remainder before judging a division with remainder", () => {
   const q = { text: "7 ÷ 3", answer: 2, remainder: 1 };
-  assert.equal(checkAnswer("2", q), "pending");
+  assert.equal(checkAnswer("2", q), "incomplete");
+  assert.equal(checkAnswer("3", q), "incomplete");
   assert.equal(checkAnswer("21", q), "correct");
   assert.equal(checkAnswer("22", q), "wrong");
+  assert.equal(checkAnswer("31", q), "wrong");
   const big = { text: "52 ÷ 5", answer: 10, remainder: 2 };
-  assert.equal(checkAnswer("1", big), "pending");
-  assert.equal(checkAnswer("10", big), "pending");
+  assert.equal(checkAnswer("10", big), "incomplete");
   assert.equal(checkAnswer("102", big), "correct");
+  assert.equal(checkAnswer("112", big), "wrong");
 });
 
-test("checkAnswer rejects a wrong quotient before the remainder is typed", () => {
-  assert.equal(checkAnswer("3", { text: "7 ÷ 3", answer: 2, remainder: 1 }), "wrong");
-  assert.equal(checkAnswer("11", { text: "52 ÷ 5", answer: 10, remainder: 2 }), "wrong");
+test("canType allows three digits for a product", () => {
+  const q = { text: "12 × 12", answer: 144 };
+  assert.equal(canType("", q), true);
+  assert.equal(canType("14", q), true);
+  assert.equal(canType("144", q), false);
+  assert.equal(canType("99", { text: "2 × 4", answer: 8 }), true);
+});
+
+test("canType stops after the one-digit remainder", () => {
+  const big = { text: "52 ÷ 5", answer: 10, remainder: 2 };
+  assert.equal(canType("10", big), true);
+  assert.equal(canType("102", big), false);
 });
 
 test("answerText spells the remainder out", () => {

@@ -3,6 +3,7 @@ import {
   ROUND_SECONDS,
   drawQuestion,
   checkAnswer,
+  canType,
   answerText,
   isEarned,
   isUnlocked,
@@ -166,8 +167,9 @@ function renderInput() {
   $("answer-row").classList.toggle("split", split);
   $("remainder-label").hidden = !split;
   $("remainder").hidden = !split;
-  fillBox($("answer"), quotient, quotient.length < quotientLength);
-  fillBox($("remainder"), remainder, quotient.length === quotientLength);
+  fillBox($("answer"), quotient, !split || quotient.length < quotientLength);
+  fillBox($("remainder"), remainder, split && quotient.length === quotientLength);
+  $("submit-key").disabled = checkAnswer(input, question) === "incomplete";
 }
 
 function fillBox(box, value, active) {
@@ -196,8 +198,13 @@ function goToNextQuestion() {
 }
 
 function press(digit) {
-  if (round.over || round.paused) return;
+  if (round.over || round.paused || !canType(round.input, round.question)) return;
   round.input += digit;
+  renderInput();
+}
+
+function submit() {
+  if (round.over || round.paused) return;
   const result = checkAnswer(round.input, round.question);
   if (result === "correct") {
     round.score += 1;
@@ -206,8 +213,6 @@ function press(digit) {
     showRight();
   } else if (result === "wrong") {
     showWrong();
-  } else {
-    renderInput();
   }
 }
 
@@ -294,12 +299,12 @@ function erase() {
   renderInput();
 }
 
-
 $("keypad").addEventListener("click", (event) => {
   const key = event.target.closest("button");
   if (!key || !round) return;
   if (key.dataset.digit) press(key.dataset.digit);
   else if (key.dataset.action === "erase") erase();
+  else if (key.dataset.action === "submit") submit();
 });
 
 function stopRound() {

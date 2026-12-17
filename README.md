@@ -51,7 +51,8 @@ npm start
 
 Ce qu'il faut vérifier :
 
-- **Bonne réponse** : elle passe toute seule au calcul suivant, sans bouton OK.
+- **Bouton OK** : rien n'est vérifié avant l'appui sur OK ; une faute de frappe effacée ne compte pas.
+- **Bonne réponse** : après OK, la case devient verte puis le calcul suivant arrive.
 - **Mauvaise réponse** : la case tremble et devient rouge, puis s'efface (la vibration ne se sent que sur le téléphone) ;
   un badge « 1 faute » apparaît à côté du score et il faut retrouver la bonne réponse.
 - **Fin des 60 s** : « Temps écoulé ! », puis l'écran Résultat avec les fautes et leur bonne réponse.

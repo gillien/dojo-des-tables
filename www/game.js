@@ -107,13 +107,20 @@ export function drawQuestion(belt, deck, previous, rng = Math.random) {
   return pick(rng, card.variants);
 }
 
+const MAX_PRODUCT_DIGITS = 3;
+
+const hasRemainder = (question) => question.remainder !== undefined;
+const quotientLength = (question) => String(question.answer).length;
+
+export function canType(input, question) {
+  const max = hasRemainder(question) ? quotientLength(question) + 1 : MAX_PRODUCT_DIGITS;
+  return input.length < max;
+}
+
 export function checkAnswer(input, question) {
-  const quotient = String(question.answer);
-  const expected = quotient + (question.remainder ?? "");
-  if (input === expected) return "correct";
-  if (input.length >= expected.length) return "wrong";
-  if (input.length >= quotient.length && !input.startsWith(quotient)) return "wrong";
-  return "pending";
+  const needed = hasRemainder(question) ? quotientLength(question) + 1 : 1;
+  if (input.length < needed) return "incomplete";
+  return input === String(question.answer) + (question.remainder ?? "") ? "correct" : "wrong";
 }
 
 export const answerText = ({ answer, remainder }) =>

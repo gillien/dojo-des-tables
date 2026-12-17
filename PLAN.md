@@ -47,8 +47,8 @@ un nombre minimum de bonnes réponses, sans aucune faute. Réussir = gagner la c
 
 1. **Accueil (dojo)** : liste des 12 ceintures (gagnée / en cours / verrouillée), record de chacune, gros bouton « Jouer ».
 2. **Partie** : barre de temps de 60 s, calcul en gros, compteur de bonnes réponses, pavé numérique à l'écran (gros boutons, pas le clavier Android).
-   - Une bonne réponse est validée automatiquement dès qu'elle est tapée, donc sans bouton OK.
-   - Dès que le nombre de chiffres tapés est atteint et que la réponse est fausse : l'écran tremble, le téléphone vibre, la saisie s'efface, et un badge rouge « N fautes » s'affiche à côté du score.
+   - L'enfant tape sa réponse (3 chiffres au plus), peut corriger une faute de frappe avec « Effacer », puis la valide avec le bouton « OK ».
+   - Si la réponse validée est fausse : l'écran tremble, le téléphone vibre, la saisie s'efface, et un badge rouge « N fautes » s'affiche à côté du score.
 3. **Résultat** : score / objectif, nombre de fautes, animation « Nouvelle ceinture ! » en cas de réussite, liste « À revoir » des calculs faux avec la bonne réponse, puis « Rejouer » et « Accueil ».
 
 ## 4. Technique

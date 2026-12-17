@@ -10,7 +10,7 @@ Tout ce qu'il faut copier-coller ou envoyer dans la Play Console.
 | `screenshots/*.png` | *Fiche principale › Captures d'écran de téléphone* (dans l'ordre 1 à 4) |
 | `privacy-policy.html` | à mettre en ligne (voir plus bas), puis coller l'adresse dans *Règles › Contenu de l'appli › Règles de confidentialité* |
 
-Les captures sont faites dans Chrome en mode téléphone (1080 × 1920).
+Les captures sont faites dans Chrome en mode téléphone (1080 × 2160).
 
 ---
 
@@ -47,7 +47,7 @@ LE PRINCIPE
 
 PENSÉ POUR LES ENFANTS
 • Gros pavé numérique, pas de clavier à gérer.
-• La bonne réponse est validée toute seule, sans bouton OK.
+• Une faute de frappe ? On efface, et on valide avec le bouton OK quand on est sûr.
 • En cas d'erreur, l'enfant cherche la bonne réponse avant de continuer.
 • À la fin, la liste « À revoir » montre les fautes avec leur bonne réponse.
 • Les calculs varient à chaque partie et insistent sur la nouvelle table.

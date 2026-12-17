@@ -252,6 +252,9 @@ h2 { font-size: 20px; font-weight: 700; }
 }
 .keypad button:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--line-dark); }
 .keypad .soft { background: var(--soft); }
+.keypad .submit-key { background: var(--bar); border-color: var(--green); box-shadow: 0 4px 0 var(--green); color: #FFFFFF; font-weight: 800; }
+.keypad .submit-key:active { box-shadow: 0 1px 0 var(--green); }
+.keypad .submit-key:disabled { opacity: 0.4; transform: none; box-shadow: 0 4px 0 var(--green); }
 
 .overlay {
   position: fixed;
