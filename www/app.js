@@ -7,7 +7,6 @@ import {
   isEarned,
   isUnlocked,
   currentBeltIndex,
-  recordScore,
   roundOutcome,
 } from "./game.js";
 
@@ -56,6 +55,7 @@ const LOCK_ICON = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" s
 
 const PLAY_ICON = `<svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/></svg>`;
 const goodAnswers = (n) => `${n} ${n > 1 ? "bonnes réponses" : "bonne réponse"}`;
+const faultsText = (n) => `${n} ${n > 1 ? "fautes" : "faute"}`;
 
 function show(screenId) {
   for (const screen of document.querySelectorAll(".screen")) {
@@ -128,6 +128,7 @@ function startRound(belt) {
   $("score-target").textContent = `/ ${belt.target} bonnes réponses`;
   $("time-up").hidden = true;
   $("goal-badge").hidden = true;
+  $("fault-badge").hidden = true;
   $("score-target").hidden = false;
   renderQuestion();
   renderScore();
@@ -176,11 +177,15 @@ function fillBox(box, value, active) {
 }
 
 function renderScore() {
+  const faults = round.missed.length;
   $("score").textContent = round.score;
-}
-
-function rememberMissed(skipped) {
-  if (skipped || round.wrongOnce) round.missed.push({ ...round.question, skipped });
+  $("score").classList.toggle("missed", faults > 0);
+  $("fault-badge").textContent = faultsText(faults);
+  $("fault-badge").hidden = faults === 0;
+  if (faults > 0) {
+    $("goal-badge").hidden = true;
+    $("score-target").hidden = false;
+  }
 }
 
 function goToNextQuestion() {
@@ -196,10 +201,8 @@ function press(digit) {
   const result = checkAnswer(round.input, round.question);
   if (result === "correct") {
     round.score += 1;
-    rememberMissed(false);
-    round.wrongOnce = false;
     renderScore();
-    if (round.score === round.belt.target) reachGoal();
+    if (round.score === round.belt.target && round.missed.length === 0) reachGoal();
     showRight();
   } else if (result === "wrong") {
     showWrong();
@@ -224,6 +227,10 @@ function showRight() {
 
 function showWrong() {
   const current = round;
+  if (!round.wrongOnce) {
+    round.missed.push(round.question);
+    renderScore();
+  }
   round.wrongOnce = true;
   round.paused = true;
   renderInput();
@@ -287,18 +294,12 @@ function erase() {
   renderInput();
 }
 
-function skip() {
-  if (round.over || round.paused) return;
-  rememberMissed(true);
-  goToNextQuestion();
-}
 
 $("keypad").addEventListener("click", (event) => {
   const key = event.target.closest("button");
   if (!key || !round) return;
   if (key.dataset.digit) press(key.dataset.digit);
   else if (key.dataset.action === "erase") erase();
-  else if (key.dataset.action === "skip") skip();
 });
 
 function stopRound() {
@@ -307,14 +308,13 @@ function stopRound() {
 }
 
 function saveRound() {
-  lastOutcome = roundOutcome(round.belt, best, round.score);
-  best = recordScore(best, round.belt.id, round.score);
+  lastOutcome = roundOutcome(round.belt, best, round.score, round.missed.length);
+  best = { ...best, [round.belt.id]: lastOutcome.record };
   saveBest();
 }
 
 function endRound() {
   stopRound();
-  rememberMissed(false);
   saveRound();
 
   const { belt, score } = round;
@@ -327,7 +327,9 @@ function endRound() {
     celebrate(belt.color);
   } else {
     $("time-up-title").textContent = lastOutcome.won ? "Objectif atteint\u00A0!" : "Temps écoulé\u00A0!";
-    $("time-up-message").textContent = answers;
+    $("time-up-message").textContent = lastOutcome.faults
+      ? `${answers} et ${faultsText(lastOutcome.faults)}`
+      : answers;
   }
   $("time-up").hidden = false;
 }
@@ -359,6 +361,11 @@ function renderResult() {
   } else if (outcome.won) {
     $("result-title").textContent = "Bravo\u00A0!";
     $("result-message").textContent = `Objectif atteint pour la ceinture ${belt.name}`;
+  } else if (outcome.faults) {
+    $("result-title").textContent = "Attention aux fautes !";
+    $("result-message").textContent = isEarned(belt, best)
+      ? "L'objectif compte seulement sans faute"
+      : `La ceinture ${belt.name} se gagne sans aucune faute`;
   } else {
     $("result-title").textContent = "Presque\u00A0!";
     $("result-message").textContent = isEarned(belt, best)
@@ -377,6 +384,7 @@ function renderResult() {
   $("replay-button").className = next ? "secondary" : "primary";
 
   $("result-chips").innerHTML = [
+    outcome.faults ? `<span class="bad">${faultsText(outcome.faults)}</span>` : "",
     outcome.newRecord
       ? `<span class="good">Nouveau record : ${outcome.record}</span>`
       : `<span>Ton record : ${outcome.record}</span>`,
@@ -388,8 +396,8 @@ function renderResult() {
   $("result-target").textContent = `/ ${belt.target} bonnes réponses`;
 
   $("missed-list").innerHTML = missed.length
-    ? missed.map((q) => `<li><span>${solvedHtml(q)}</span>${q.skipped ? '<span class="tag">passé</span>' : ""}</li>`).join("")
-    : `<li class="none">Aucune erreur, bravo !</li>`;
+    ? missed.map((q) => `<li><span>${solvedHtml(q)}</span></li>`).join("")
+    : `<li class="none">Aucune faute, bravo !</li>`;
 
   show("result");
 }

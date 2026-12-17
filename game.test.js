@@ -8,7 +8,6 @@ import {
   isEarned,
   isUnlocked,
   currentBeltIndex,
-  recordScore,
   roundOutcome,
 } from "./www/game.js";
 
@@ -300,32 +299,36 @@ test("current belt is the first one not yet earned", () => {
   assert.equal(currentBeltIndex(all), BELTS.length - 1);
 });
 
-test("recordScore keeps the best score per belt without mutating", () => {
-  const best = { blanche: 5 };
-  assert.deepEqual(recordScore(best, "blanche", 3), { blanche: 5 });
-  assert.deepEqual(recordScore(best, "blanche", 9), { blanche: 9 });
-  assert.deepEqual(recordScore(best, "jaune", 2), { blanche: 5, jaune: 2 });
-  assert.deepEqual(best, { blanche: 5 });
-});
-
 test("roundOutcome reports a new belt the first time the target is reached", () => {
-  assert.deepEqual(roundOutcome(belt("blanche"), {}, 9), {
-    won: true, newBelt: true, newRecord: true, missing: 0, record: 9, unlocked: belt("jaune"),
+  assert.deepEqual(roundOutcome(belt("blanche"), {}, 9, 0), {
+    won: true, newBelt: true, newRecord: true, missing: 0, record: 9, faults: 0, unlocked: belt("jaune"),
   });
 });
 
 test("roundOutcome on an already earned belt is a win without new belt", () => {
-  assert.deepEqual(roundOutcome(belt("blanche"), { blanche: 12 }, 10), {
-    won: true, newBelt: false, newRecord: false, missing: 0, record: 12, unlocked: null,
+  assert.deepEqual(roundOutcome(belt("blanche"), { blanche: 12 }, 10, 0), {
+    won: true, newBelt: false, newRecord: false, missing: 0, record: 12, faults: 0, unlocked: null,
   });
 });
 
 test("roundOutcome on a miss tells how many answers were missing", () => {
-  assert.deepEqual(roundOutcome(belt("rose"), { rose: 5 }, 7), {
-    won: false, newBelt: false, newRecord: true, missing: 3, record: 7, unlocked: null,
+  assert.deepEqual(roundOutcome(belt("rose"), { rose: 5 }, 7, 0), {
+    won: false, newBelt: false, newRecord: true, missing: 3, record: 7, faults: 0, unlocked: null,
   });
 });
 
+test("a single fault loses the belt even when the target is reached", () => {
+  assert.deepEqual(roundOutcome(belt("blanche"), {}, 12, 1), {
+    won: false, newBelt: false, newRecord: false, missing: 0, record: 0, faults: 1, unlocked: null,
+  });
+});
+
+test("a round with faults never beats the record", () => {
+  const outcome = roundOutcome(belt("rose"), { rose: 5 }, 9, 2);
+  assert.equal(outcome.newRecord, false);
+  assert.equal(outcome.record, 5);
+});
+
 test("winning the black belt unlocks nothing more", () => {
-  assert.equal(roundOutcome(belt("noire"), {}, 20).unlocked, null);
+  assert.equal(roundOutcome(belt("noire"), {}, 20, 0).unlocked, null);
 });

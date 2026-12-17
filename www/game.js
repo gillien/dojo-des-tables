@@ -128,21 +128,19 @@ export function currentBeltIndex(best) {
   return index === -1 ? BELTS.length - 1 : index;
 }
 
-export const recordScore = (best, beltId, score) => ({
-  ...best,
-  [beltId]: Math.max(best[beltId] ?? 0, score),
-});
-
-export function roundOutcome(belt, best, score) {
+// Only a round without any fault counts, both for the belt and for the record.
+export function roundOutcome(belt, best, score, faults) {
   const previous = best[belt.id] ?? 0;
-  const won = score >= belt.target;
+  const counted = faults === 0 ? score : 0;
+  const won = counted >= belt.target;
   const newBelt = won && !isEarned(belt, best);
   return {
     won,
     newBelt,
-    newRecord: score > previous,
+    newRecord: counted > previous,
     missing: Math.max(belt.target - score, 0),
-    record: Math.max(previous, score),
+    record: Math.max(previous, counted),
+    faults,
     unlocked: newBelt ? BELTS[BELTS.indexOf(belt) + 1] ?? null : null,
   };
 }

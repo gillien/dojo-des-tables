@@ -52,12 +52,13 @@ npm start
 Ce qu'il faut vérifier :
 
 - **Bonne réponse** : elle passe toute seule au calcul suivant, sans bouton OK.
-- **Mauvaise réponse** : la case tremble et devient rouge, puis s'efface (la vibration ne se sent que sur le téléphone).
-- **« Passer »** : change de calcul ; il apparaîtra dans « À revoir » avec la mention « passé ».
-- **Fin des 60 s** : « Temps écoulé ! », puis l'écran Résultat avec les calculs ratés et leur réponse.
+- **Mauvaise réponse** : la case tremble et devient rouge, puis s'efface (la vibration ne se sent que sur le téléphone) ;
+  un badge « 1 faute » apparaît à côté du score et il faut retrouver la bonne réponse.
+- **Fin des 60 s** : « Temps écoulé ! », puis l'écran Résultat avec les fautes et leur bonne réponse.
+- **Une faute** : même avec assez de bonnes réponses, la ceinture n'est pas gagnée et le record ne change pas.
 - **Division avec reste** (ceintures Violette et Marron) : une fois le quotient tapé, la case « reste »
   s'active toute seule.
-- **Ceintures** : en atteignant l'objectif, la ceinture suivante se débloque sur l'accueil.
+- **Ceintures** : en atteignant l'objectif sans faute, la ceinture suivante se débloque sur l'accueil.
 - **Rejouer une ceinture gagnée** : la toucher dans la liste « Mes ceintures », puis « Jouer ».
 
 Remettre la progression à zéro : sur l'accueil, **appuyer 3 secondes sur le titre « Dojo des Tables »**,

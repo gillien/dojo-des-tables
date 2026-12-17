@@ -167,9 +167,19 @@ h2 { font-size: 20px; font-weight: 700; }
 .timer.hurry .seconds { color: var(--red); }
 .timer.hurry .bar-fill { background: var(--red); }
 
-.score-line { display: flex; align-items: center; justify-content: center; gap: 10px; }
+.score-line { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; }
 .score { font-family: var(--title); font-size: 40px; font-weight: 800; line-height: 1; color: var(--green); }
+.score.missed { color: var(--ink); }
 .score-target { font-size: 16px; font-weight: 700; color: var(--muted); }
+.fault-badge {
+  background: #FBE3E1;
+  color: var(--red-dark);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 15px;
+  font-weight: 800;
+  animation: pop 0.4s ease-out both;
+}
 
 .question-card {
   flex: 1;
@@ -242,7 +252,6 @@ h2 { font-size: 20px; font-weight: 700; }
 }
 .keypad button:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--line-dark); }
 .keypad .soft { background: var(--soft); }
-.keypad .text-key { font-family: Nunito, sans-serif; font-size: 18px; font-weight: 800; }
 
 .overlay {
   position: fixed;
@@ -281,9 +290,9 @@ h2 { font-size: 20px; font-weight: 700; }
 .chips { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
 .chips span { background: var(--soft); border-radius: 999px; padding: 6px 12px; font-size: 14px; font-weight: 800; }
 .chips .good { background: var(--green-bg); color: var(--green); }
+.chips .bad { background: #FBE3E1; color: var(--red-dark); }
 
 .big-score { font-size: 64px; }
-.big-score.missed { color: var(--ink); }
 
 .review { flex: 1; display: flex; flex-direction: column; gap: 8px; }
 .missed-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
@@ -301,7 +310,6 @@ h2 { font-size: 20px; font-weight: 700; }
   font-weight: 700;
 }
 .missed-list b { color: var(--green); }
-.missed-list .tag { font-family: Nunito, sans-serif; font-size: 12px; font-weight: 800; background: var(--soft); border-radius: 999px; padding: 4px 10px; }
 .missed-list .none { font-family: Nunito, sans-serif; font-size: 16px; color: var(--muted); justify-content: center; }
 
 .result-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }

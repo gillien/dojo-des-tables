@@ -35,8 +35,9 @@ Bienvenue au Dojo des Tables ! Comme au judo, l'enfant passe de la ceinture blan
 
 LE PRINCIPE
 • Une partie dure 60 secondes.
-• Il faut donner assez de bonnes réponses pour atteindre l'objectif de la ceinture.
-• Objectif atteint : la ceinture est gagnée et la suivante se débloque.
+• Il faut donner assez de bonnes réponses pour atteindre l'objectif de la ceinture… sans aucune faute !
+• Objectif atteint sans faute : la ceinture est gagnée et la suivante se débloque.
+• Aller vite ou ne pas se tromper ? À l'enfant de trouver son rythme.
 
 12 CEINTURES À GAGNER
 • De la Blanche à la Bleu foncé : les tables de multiplication, ajoutées une par une (2 et 10, puis 5, 3, 4, 6, 7, 8 et 9).
@@ -47,9 +48,8 @@ LE PRINCIPE
 PENSÉ POUR LES ENFANTS
 • Gros pavé numérique, pas de clavier à gérer.
 • La bonne réponse est validée toute seule, sans bouton OK.
-• Une erreur ne fait rien perdre, sauf un peu de temps.
-• Un bouton « Passer » si l'enfant bloque.
-• À la fin, la liste « À revoir » montre les calculs ratés avec leur réponse.
+• En cas d'erreur, l'enfant cherche la bonne réponse avant de continuer.
+• À la fin, la liste « À revoir » montre les fautes avec leur bonne réponse.
 • Les calculs varient à chaque partie et insistent sur la nouvelle table.
 
 SANS PUBLICITÉ, SANS COMPTE, HORS-LIGNE

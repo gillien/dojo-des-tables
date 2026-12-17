@@ -1,14 +1,17 @@
 # Dojo des Tables — Plan
 
 Appli Android de calcul mental pour un élève de CM1. Principe : 60 secondes pour donner
-un nombre minimum de bonnes réponses. Réussir = gagner la ceinture suivante, comme au judo.
+un nombre minimum de bonnes réponses, sans aucune faute. Réussir = gagner la ceinture suivante, comme au judo.
 
 ## 1. Règles du jeu
 
 - Une partie = 60 s sur une ceinture.
-- Objectif atteint (N bonnes réponses) → ceinture gagnée, la suivante se débloque.
+- Objectif atteint (N bonnes réponses) **sans aucune faute** → ceinture gagnée, la suivante se débloque.
+- Une faute (mauvaise réponse sur un calcul) fait perdre la ceinture pour cette partie : il faut gérer sa vitesse
+  pour ne pas se tromper. L'enfant doit quand même retrouver la bonne réponse pour passer au calcul suivant.
+- Impossible de passer un calcul.
+- Le record d'une ceinture ne compte que les parties sans faute.
 - Les ceintures gagnées restent rejouables (entraînement, battre son record).
-- Pas de pénalité pour une erreur : on perd seulement du temps.
 
 ## 2. Ceintures
 
@@ -45,9 +48,8 @@ un nombre minimum de bonnes réponses. Réussir = gagner la ceinture suivante, c
 1. **Accueil (dojo)** : liste des 12 ceintures (gagnée / en cours / verrouillée), record de chacune, gros bouton « Jouer ».
 2. **Partie** : barre de temps de 60 s, calcul en gros, compteur de bonnes réponses, pavé numérique à l'écran (gros boutons, pas le clavier Android).
    - Une bonne réponse est validée automatiquement dès qu'elle est tapée, donc sans bouton OK.
-   - Dès que le nombre de chiffres tapés est atteint et que la réponse est fausse : l'écran tremble, le téléphone vibre, la saisie s'efface.
-   - Un bouton « Passer » est disponible si l'enfant bloque.
-3. **Résultat** : score / objectif, animation « Nouvelle ceinture ! » en cas de réussite, liste des calculs ratés avec la bonne réponse, puis « Rejouer » et « Accueil ».
+   - Dès que le nombre de chiffres tapés est atteint et que la réponse est fausse : l'écran tremble, le téléphone vibre, la saisie s'efface, et un badge rouge « N fautes » s'affiche à côté du score.
+3. **Résultat** : score / objectif, nombre de fautes, animation « Nouvelle ceinture ! » en cas de réussite, liste « À revoir » des calculs faux avec la bonne réponse, puis « Rejouer » et « Accueil ».
 
 ## 4. Technique
 
